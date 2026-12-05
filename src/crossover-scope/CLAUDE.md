@@ -12,7 +12,7 @@ linear-phase filters with optional polarity inversion and path delays.
 ../../crossover-scope.html  entry page; must stay at the repo ROOT (see below)
 main.js                     drawing, wiring, palette → CSS variables
 markup.js                   static markup, mounted into #root by main.js
-crossover-scope.css         layout; colours and fonts only as var()
+crossover-scope.css         layout; look from /_site/paper.css classes and --p-* tokens
 model.js                    physics: prototypes, delay, polarity, FFT sim
 ../../scripts/test-crossover.mjs  closed-form checks; the build runs them
 ```

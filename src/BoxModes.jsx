@@ -90,11 +90,7 @@ function diverge(t) { // t in [−1, 1]
   return divRGB;
 }
 
-const sInput = {
-  background: C.panelAlt, border: `1px solid ${C.border}`, borderRadius: 4,
-  color: C.ink, padding: "6px 8px", fontFamily: C.mono, fontSize: 13,
-  width: "100%", boxSizing: "border-box", outline: "none",
-};
+const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 const sLabel = {
   fontSize: 11, color: C.inkDim, fontFamily: C.sans,
   marginBottom: 3, display: "block", letterSpacing: "0.03em",
@@ -114,7 +110,7 @@ function NumInput({ label, value, onChange, unit, min, max, step = 1, accent }) 
       <input type="number" value={local} min={min} max={max} step={step}
         onChange={(e) => setLocal(e.target.value)} onBlur={commit}
         onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }}
-        style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
+        className="p-well" style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
     </div>
   );
 }
@@ -123,7 +119,7 @@ function Select({ label, value, onChange, options }) {
   return (
     <div style={{ marginBottom: 10 }}>
       <label style={sLabel}>{label}</label>
-      <select value={value} onChange={(e) => onChange(e.target.value)} style={sInput}>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="p-well" style={sInput}>
         {options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
       </select>
     </div>
@@ -407,13 +403,10 @@ export default function BoxModes() {
   };
 
   // ── layout ──
-  const card = { background: C.panel, border: `1px solid ${C.border}`, borderRadius: 6, padding: 14, marginBottom: 14 };
-  const secTitle = { fontSize: 11, fontWeight: 600, color: C.inkDim, marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.08em" };
+  const card = { display: "block", padding: 14, marginBottom: 14 }; // look: .p-sheet in /_site/paper.css
+  const secTitle = { fontSize: 14, fontWeight: 800, fontFamily: C.sans, color: C.ink, marginBottom: 10 };
   const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: "0 12px" };
-  const btn = (active, col) => ({
-    background: active ? col + "20" : "transparent", border: `1px solid ${active ? col : C.border}`,
-    borderRadius: 3, color: active ? col : C.inkDim, fontSize: 10, padding: "3px 9px", cursor: "pointer", fontFamily: C.mono,
-  });
+  const btn = () => ({ fontSize: 11, padding: "4px 9px" }); // look: .p-chip; selected = aria-pressed
   const fa = M.FACES[face];
   const drvAxes = [0, 1, 2].filter((a) => a !== fa.axis);
   const portAxes = [0, 1, 2].filter((a) => a !== portNormal);
@@ -431,15 +424,15 @@ export default function BoxModes() {
   ];
 
   return (
-    <div style={{ background: C.page, color: C.ink, fontFamily: C.sans, padding: "16px 18px", minHeight: "100vh", boxSizing: "border-box" }}>
+    <div style={{ color: C.ink, fontFamily: C.sans }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <h1 style={{ fontFamily: C.mono, fontSize: 16, fontWeight: 600, color: C.accent, margin: 0, letterSpacing: "0.05em" }}>
-          BOX MODES</h1>
-        <div style={{ fontSize: 11, color: C.inkDim, marginTop: 2, marginBottom: 14 }}>
+        <h1>
+          Box modes</h1>
+        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6, marginBottom: 14 }}>
           Standing-wave pressure inside a rectangular box, relative to the lumped (uniform) value — for placing a port entrance away from the modes that couple to the driver.
         </div>
 
-        <div style={card}>
+        <div className="p-sheet" style={card}>
           <div style={secTitle}>Box · internal</div>
           <div style={grid}>
             <NumInput label="L — length (y, vertical)" value={Lmm} onChange={setLmm} unit="mm" min={50} max={3000} />
@@ -455,16 +448,16 @@ export default function BoxModes() {
             <div style={{ marginBottom: 10 }}>
               <label style={sLabel}>Averaging</label>
               <div style={{ display: "flex", gap: 6 }}>
-                <button onClick={() => setBand(false)} style={btn(!band, C.series2)}>single f</button>
-                <button onClick={() => setBand(true)} style={btn(band, C.series2)}>⅓ octave</button>
+                <button onClick={() => setBand(false)} className="p-chip" aria-pressed={!band} style={btn()}>single f</button>
+                <button onClick={() => setBand(true)} className="p-chip" aria-pressed={band} style={btn()}>⅓ octave</button>
               </div>
             </div>
             <div style={{ marginBottom: 10 }}>
               <label style={sLabel}>Jump to</label>
               <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                {pipe > 0 && <button onClick={() => setF(pipe)} style={btn(false, C.series5)}>pipe</button>}
+                {pipe > 0 && <button onClick={() => setF(pipe)} className="p-chip" style={btn()}>pipe</button>}
                 {[["W", 0], ["L", 1], ["D", 2]].map(([n, a]) => (
-                  <button key={n} onClick={() => setF(Math.round(firstAxial[a]))} style={btn(false, C.series1)}>{n} {fmt(firstAxial[a], 0)}</button>
+                  <button key={n} onClick={() => setF(Math.round(firstAxial[a]))} className="p-chip" style={btn()}>{n} {fmt(firstAxial[a], 0)}</button>
                 ))}
               </div>
             </div>
@@ -472,7 +465,7 @@ export default function BoxModes() {
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "0 14px" }}>
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Driver · rigid piston on a face</div>
             <div style={grid}>
               <Select label="Mounted on" value={face} onChange={setFace}
@@ -484,7 +477,7 @@ export default function BoxModes() {
               ))}
             </div>
           </div>
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Port entrance · inner mouth</div>
             <div style={grid}>
               {[0, 1, 2].map((a) => (
@@ -504,17 +497,17 @@ export default function BoxModes() {
           </div>
         </div>
 
-        <div style={{ ...card, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
+        <div className="p-sheet" style={{ ...card, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
           {stats.map((s) => (
             <div key={s.label}>
-              <div style={{ fontSize: 10, color: C.inkMuted, textTransform: "uppercase", letterSpacing: "0.06em" }}>{s.label}</div>
+              <div style={{ fontSize: 10, color: C.inkMuted, marginBottom: 2 }}>{s.label}</div>
               <div style={{ fontSize: 17, fontFamily: C.mono, color: s.color || C.ink, marginTop: 2 }}>{s.value}</div>
               <div style={{ fontSize: 10, color: C.inkDim }}>{s.sub}</div>
             </div>
           ))}
         </div>
 
-        <div style={card}>
+        <div className="p-sheet" style={card}>
           <div style={secTitle}>Pressure at the port entrance vs frequency
             <span style={{ textTransform: "none", letterSpacing: 0, fontWeight: 400, color: C.inkMuted }}>
               {" "}· click to set frequency · ticks: modes, height = driver↔port coupling
@@ -523,7 +516,7 @@ export default function BoxModes() {
           <Sweep pairs={pairs} c={c} Q={Q} f={f} setF={setF} pipe={pipe} fLo={fLo} fHi={fHi} modesForTicks={ticks} />
         </div>
 
-        <div style={card}>
+        <div className="p-sheet" style={card}>
           <div style={secTitle}>Slices through the port entrance · {f} Hz{band ? " ⅓-oct" : ""}
             <span style={{ textTransform: "none", letterSpacing: 0, fontWeight: 400, color: C.inkMuted }}>
               {" "}· <span style={{ color: C.series2 }}>quieter</span> / <span style={{ color: C.series5 }}>louder</span> than lumped · solid box = port mouth · dashed / bar = cone</span>
@@ -548,7 +541,7 @@ export default function BoxModes() {
           </div>
         </div>
 
-        <div style={card}>
+        <div className="p-sheet" style={card}>
           <div style={secTitle}>Modes within ±½ octave of {f} Hz · strongest driver→port links first</div>
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: C.mono, fontSize: 12 }}>

@@ -89,11 +89,7 @@ function diverge(t) {
   return divRGB;
 }
 
-const sInput = {
-  background: C.panelAlt, border: `1px solid ${C.border}`, borderRadius: 4,
-  color: C.ink, padding: "6px 8px", fontFamily: C.mono, fontSize: 13,
-  width: "100%", boxSizing: "border-box", outline: "none",
-};
+const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 const sLabel = { fontSize: 11, color: C.inkDim, fontFamily: C.sans, marginBottom: 3, display: "block", letterSpacing: "0.03em" };
 
 function NumInput({ label, value, onChange, unit, min, max, step = 1, accent }) {
@@ -110,7 +106,7 @@ function NumInput({ label, value, onChange, unit, min, max, step = 1, accent }) 
       <input type="number" value={local} min={min} max={max} step={step}
         onChange={(e) => setLocal(e.target.value)} onBlur={commit}
         onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }}
-        style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
+        className="p-well" style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
     </div>
   );
 }
@@ -119,7 +115,7 @@ function Select({ label, value, onChange, options }) {
   return (
     <div style={{ marginBottom: 10 }}>
       <label style={sLabel}>{label}</label>
-      <select value={value} onChange={(e) => onChange(e.target.value)} style={sInput}>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="p-well" style={sInput}>
         {options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
       </select>
     </div>
@@ -449,15 +445,12 @@ export default function CavityModes() {
   };
 
   // ── layout ──
-  const card = { background: C.panel, border: `1px solid ${C.border}`, borderRadius: 6, padding: 14, marginBottom: 14 };
-  const secTitle = { fontSize: 11, fontWeight: 600, color: C.inkDim, marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.08em" };
+  const card = { display: "block", padding: 14, marginBottom: 14 }; // look: .p-sheet in /_site/paper.css
+  const secTitle = { fontSize: 14, fontWeight: 800, fontFamily: C.sans, color: C.ink, marginBottom: 10 };
   const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: "0 12px" };
   const note = { fontSize: 10, color: C.inkMuted, lineHeight: 1.5 };
   const warn = { fontSize: 10, color: C.series5, lineHeight: 1.5, marginTop: 4 };
-  const btn = (active, col) => ({
-    background: active ? col + "20" : "transparent", border: `1px solid ${active ? col : C.border}`,
-    borderRadius: 3, color: active ? col : C.inkDim, fontSize: 10, padding: "3px 9px", cursor: "pointer", fontFamily: C.mono,
-  });
+  const btn = () => ({ fontSize: 11, padding: "4px 9px" }); // look: .p-chip; selected = aria-pressed
   const setAxis = (setter, a) => (val) => setter((p) => { const q = [...p]; q[a] = val; return q; });
   const stale = solved && (solved.name !== model.name || Math.abs(solved.h - hUse) > 1e-9 || solved.fRead !== fRead);
   const portAxes = [0, 1, 2].filter((a) => a !== portNormal);
@@ -472,28 +465,28 @@ export default function CavityModes() {
   ];
 
   return (
-    <div style={{ background: C.page, color: C.ink, fontFamily: C.sans, padding: "16px 18px", minHeight: "100vh", boxSizing: "border-box" }}>
+    <div style={{ color: C.ink, fontFamily: C.sans }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <h1 style={{ fontFamily: C.mono, fontSize: 16, fontWeight: 600, color: C.accent, margin: 0, letterSpacing: "0.05em" }}>CAVITY MODES</h1>
-        <div style={{ fontSize: 11, color: C.inkDim, marginTop: 2, marginBottom: 14 }}>
+        <h1>Cavity modes</h1>
+        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6, marginBottom: 14 }}>
           Box Modes for any shape: load an STL of the air space inside a speaker, and see where its standing waves press on the port entrance.
           For a plain rectangular box, <a href="./box-modes.html" style={{ color: C.accent }}>Box Modes</a> is exact and instant.
         </div>
 
-        <div style={card}>
+        <div className="p-sheet" style={card}>
           <div style={secTitle}>Geometry · the air space, as a closed STL</div>
           <div style={grid}>
             <div style={{ marginBottom: 10, gridColumn: "span 2" }}>
               <label style={sLabel}>STL file (binary or ASCII)</label>
-              <input type="file" accept=".stl" onChange={onFile} style={{ ...sInput, padding: 4 }} />
+              <input type="file" accept=".stl" onChange={onFile} className="p-well" style={{ ...sInput, padding: 4 }} />
             </div>
             <Select label="File units" value={unit} onChange={setUnit} options={[["0.001", "millimetres"], ["0.01", "centimetres"], ["1", "metres"], ["0.0254", "inches"]]} />
             <NumInput label="Highest frequency read" value={fRead} onChange={(v) => setFRead(Math.round(v))} unit="Hz" min={200} max={2500} />
             <div style={{ marginBottom: 10 }}>
               <label style={sLabel}>Grid cell <span style={{ color: C.inkMuted }}>(mm)</span></label>
               <div style={{ display: "flex", gap: 6 }}>
-                <button onClick={() => setHAuto(true)} style={btn(hAuto, C.series2)}>auto {fmt(hAutoMm, 1)}</button>
-                <button onClick={() => setHAuto(false)} style={btn(!hAuto, C.series2)}>set</button>
+                <button onClick={() => setHAuto(true)} className="p-chip" aria-pressed={hAuto} style={btn()}>auto {fmt(hAutoMm, 1)}</button>
+                <button onClick={() => setHAuto(false)} className="p-chip" aria-pressed={!hAuto} style={btn()}>set</button>
               </div>
             </div>
             {!hAuto && <NumInput label="Cell size" value={hMm} onChange={setHMm} unit="mm" min={2} max={50} step={0.5} />}
@@ -504,9 +497,9 @@ export default function CavityModes() {
             {" "}about {Math.round(cellsEst).toLocaleString()} cells and {Math.round(modesEst)} modes at this setting
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 10, flexWrap: "wrap" }}>
-            <button onClick={solve} disabled={job.state === "running"} style={{ ...btn(true, C.accent), fontSize: 12, padding: "6px 14px" }}>
+            <button onClick={solve} disabled={job.state === "running"} className="p-chip p-button">
               {job.state === "running" ? "solving…" : stale ? "solve again (settings changed)" : "solve modes"}</button>
-            {fileBuf && <button onClick={() => { setFileBuf(null); setModel({ name: DEMO.name, tris: DEMO.tris }); setDrv(DEMO.driver); setPortC(DEMO.port); }} style={btn(false, C.inkDim)}>back to demo</button>}
+            {fileBuf && <button onClick={() => { setFileBuf(null); setModel({ name: DEMO.name, tris: DEMO.tris }); setDrv(DEMO.driver); setPortC(DEMO.port); }} className="p-chip" style={btn()}>back to demo</button>}
             <span style={{ fontSize: 11, fontFamily: C.mono, color: C.inkDim }}>
               {job.state === "running" && (job.grid ? `${job.grid.N.toLocaleString()} cells · Lanczos step ${job.step ?? 0} · ${job.converged ?? 0}/${job.wanted ?? 0} modes converged · ${fmt(job.seconds ?? 0, 0)} s` : "building grid…")}
               {job.state === "done" && `solved in ${fmt(job.seconds, 1)} s (${job.steps} Lanczos steps)`}
@@ -524,7 +517,7 @@ export default function CavityModes() {
           {modesEst > 250 && <div style={warn}>That is a lot of modes for a browser — expect minutes and a few hundred MB of memory. Lowering the highest frequency read helps most.</div>}
         </div>
 
-        <div style={card}>
+        <div className="p-sheet" style={card}>
           <div style={secTitle}>Air · damping · what to show</div>
           <div style={grid}>
             <NumInput label="Air temperature" value={temp} onChange={setTemp} unit="°C" min={-20} max={50} />
@@ -535,16 +528,16 @@ export default function CavityModes() {
             <div style={{ marginBottom: 10 }}>
               <label style={sLabel}>Averaging</label>
               <div style={{ display: "flex", gap: 6 }}>
-                <button onClick={() => setBand(false)} style={btn(!band, C.series2)}>single f</button>
-                <button onClick={() => setBand(true)} style={btn(band, C.series2)}>⅓ octave</button>
+                <button onClick={() => setBand(false)} className="p-chip" aria-pressed={!band} style={btn()}>single f</button>
+                <button onClick={() => setBand(true)} className="p-chip" aria-pressed={band} style={btn()}>⅓ octave</button>
               </div>
             </div>
-            {pipe > 0 && <div style={{ marginBottom: 10 }}><label style={sLabel}>Jump to</label><button onClick={() => setF(pipe)} style={btn(false, C.series5)}>pipe {pipe}</button></div>}
+            {pipe > 0 && <div style={{ marginBottom: 10 }}><label style={sLabel}>Jump to</label><button onClick={() => setF(pipe)} className="p-chip" style={btn()}>pipe {pipe}</button></div>}
           </div>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "0 14px" }}>
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Driver · rigid piston on the nearest wall</div>
             <div style={grid}>
               {[0, 1, 2].map((a) => <NumInput key={a} label={`Centre ${AX[a]}`} value={drv[a]} onChange={setAxis(setDrv, a)} unit="mm" />)}
@@ -556,7 +549,7 @@ export default function CavityModes() {
             </div>
             {op && coneCells < 4 && <div style={warn}>The cone spans only {fmt(coneCells, 1)} grid cells; its average is coarse. A smaller cell helps.</div>}
           </div>
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Port entrance · inner mouth</div>
             <div style={grid}>
               {[0, 1, 2].map((a) => <NumInput key={a} label={`Centre ${AX[a]}`} value={portC[a]} onChange={setAxis(setPortC, a)} unit="mm" accent={C.ink} />)}
@@ -568,16 +561,16 @@ export default function CavityModes() {
             {op && portCells < 3 && <div style={warn}>The mouth spans only {fmt(portCells, 1)} grid cells, so it reads close to a point value.</div>}
             <div style={{ display: "flex", gap: 6, alignItems: "center", marginTop: 6 }}>
               <span style={note}>Clicking a slice moves the</span>
-              <button onClick={() => setClickSets("port")} style={btn(clickSets === "port", C.ink)}>port</button>
-              <button onClick={() => setClickSets("driver")} style={btn(clickSets === "driver", C.ink)}>driver</button>
+              <button onClick={() => setClickSets("port")} className="p-chip" aria-pressed={clickSets === "port"} style={btn()}>port</button>
+              <button onClick={() => setClickSets("driver")} className="p-chip" aria-pressed={clickSets === "driver"} style={btn()}>driver</button>
             </div>
           </div>
         </div>
 
-        <div style={{ ...card, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
+        <div className="p-sheet" style={{ ...card, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
           {stats.map((s) => (
             <div key={s.label}>
-              <div style={{ fontSize: 10, color: C.inkMuted, textTransform: "uppercase", letterSpacing: "0.06em" }}>{s.label}</div>
+              <div style={{ fontSize: 10, color: C.inkMuted, marginBottom: 2 }}>{s.label}</div>
               <div style={{ fontSize: 17, fontFamily: C.mono, color: s.color || C.ink, marginTop: 2 }}>{s.value}</div>
               <div style={{ fontSize: 10, color: C.inkDim }}>{s.sub}</div>
             </div>
@@ -585,7 +578,7 @@ export default function CavityModes() {
         </div>
 
         {coupling && (
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Pressure at the port entrance vs frequency
               <span style={{ textTransform: "none", letterSpacing: 0, fontWeight: 400, color: C.inkMuted }}> · click to set frequency · ticks: modes, height = driver↔port coupling</span>
             </div>
@@ -594,7 +587,7 @@ export default function CavityModes() {
         )}
 
         {op && src && (
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Slices through the port entrance · {f} Hz{band ? " ⅓-oct" : ""}
               <span style={{ textTransform: "none", letterSpacing: 0, fontWeight: 400, color: C.inkMuted }}>
                 {" "}· <span style={{ color: C.series2 }}>quieter</span> / <span style={{ color: C.series5 }}>louder</span> than lumped · grey = solid · box = port mouth · dashed = cone</span>
@@ -616,7 +609,7 @@ export default function CavityModes() {
         )}
 
         {coupling && (
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Modes within ±½ octave of {f} Hz · strongest driver→port links first</div>
             <div style={{ overflowX: "auto" }}>
               <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: C.mono, fontSize: 12 }}>

@@ -24,7 +24,7 @@
 // draws a marker line follows the theme without being touched.
 //
 // ── SWITCHING THEME ─────────────────────────────────────────────────────────
-// Change THEME below. That is the whole operation — five tools follow.
+// Change THEME below. That is the whole operation — every tool follows.
 //
 // ── HOW THE ACTIVE THEME WAS BUILT ──────────────────────────────────────────
 // "washi" comes from a traditional Japanese colour plate: 千草鼠 chigusa-nezumi
@@ -51,9 +51,38 @@
 // Verify with:      npm run check:palette
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const THEME = "washi"; // "washi" (light, paper) | "sumi" (warm dark)
+export const THEME = "paper"; // "paper" (cut card, the site style) | "washi" (light) | "sumi" (warm dark)
 
 const THEMES = {
+  // ── paper · the site style (2026-12-05) ────────────────────────────────
+  // Grounds and inks MIRROR /_site/paper.css, which is their source: page =
+  // --p-desk, panel = --p-sheet, panelAlt = --p-well, border = --p-rule,
+  // ink/inkDim/inkMuted = --p-ink/-dim/-faint, accent = --p-accent. Change
+  // paper.css first, then copy the value here. Series are washi's, unchanged:
+  // against the sheet the weakest (series1) measures 3.12:1 and series3
+  // 3.41:1, so plots belong on a sheet, never directly on the desk (2.66:1).
+  paper: {
+    page: "#e9e0cf",
+    panel: "#f7f2e8",
+    panelAlt: "#efe7d8",
+    border: "#e3d6bf",
+    borderStrong: "#c9b99d",
+    inkMuted: "#6b5444",
+    inkDim: "#5e4a3c",
+    ink: "#2a1a10",
+
+    series1: "#ad8314",
+    series2: "#0061b1",
+    series3: "#00919b",
+    series4: "#50720e",
+    series5: "#91251a",
+    series6: "#79307c",
+    series7: "#a85184",
+    accent: "#b4532a",
+    accentDim: "#9a3f22",
+    reference: "#2a1a10",
+  },
+
   // ── washi · sumi ink on paper ──────────────────────────────────────────
   washi: {
     page: "#f4efe7",
@@ -125,8 +154,11 @@ export const C = {
   magenta: t.series7,
   white: t.reference,
 
-  mono: "'SF Mono','Cascadia Code','Fira Code','Consolas',monospace",
-  sans: "-apple-system,'Segoe UI','Helvetica Neue',sans-serif",
+  // the faces paper.css self-hosts at /_site/fonts; a page that links
+  // paper.css gets them, one that does not falls back to system faces
+  mono: "'IBM Plex Mono',ui-monospace,'SF Mono','Consolas',monospace",
+  sans: "'Archivo','Helvetica Neue',Arial,sans-serif",
+  serif: "'Source Serif 4',Georgia,serif",
 };
 
 // Ordered list, for a tool that needs to assign marks by index rather than by

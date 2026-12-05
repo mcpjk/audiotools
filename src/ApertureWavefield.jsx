@@ -101,11 +101,7 @@ import { C } from "./palette.js";
 // ═══════════════════════════════════════════════════════════════════
 
 
-const sInput = {
-  background: C.surfaceAlt, border: `1px solid ${C.border}`, borderRadius: 4,
-  color: C.text, padding: "6px 8px", fontFamily: C.mono, fontSize: 13,
-  width: "100%", boxSizing: "border-box", outline: "none",
-};
+const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 const sLabel = {
   fontSize: 11, color: C.textDim, fontFamily: C.sans,
   marginBottom: 3, display: "block", letterSpacing: "0.03em",
@@ -193,7 +189,7 @@ function NumInput({ label, value, onChange, unit, min, max, step = 1, accent }) 
       <input type="number" value={local} min={min} max={max} step={step}
         onChange={(e) => setLocal(e.target.value)} onBlur={commit}
         onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }}
-        style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
+        className="p-well" style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
     </div>
   );
 }
@@ -704,13 +700,9 @@ export default function ApertureWavefield() {
       return `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`;
     }).join(" ");
 
-  const card = { background: C.surface, border: `1px solid ${C.border}`, borderRadius: 6, padding: 14, marginBottom: 14 };
-  const secTitle = { fontSize: 11, fontWeight: 600, color: C.textDim, marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.08em" };
-  const btn = (active, col) => ({
-    background: active ? col + "20" : "transparent", border: `1px solid ${active ? col : C.border}`,
-    borderRadius: 3, color: active ? col : C.textDim, fontSize: 10, padding: "3px 9px",
-    cursor: "pointer", fontFamily: C.mono,
-  });
+  const card = { display: "block", padding: 14, marginBottom: 14 }; // look: .p-sheet in /_site/paper.css
+  const secTitle = { fontSize: 14, fontWeight: 800, fontFamily: C.sans, color: C.ink, marginBottom: 10 };
+  const btn = () => ({ fontSize: 11, padding: "4px 9px" }); // look: .p-chip; selected = aria-pressed
 
   const applyPreset = (p) => {
     const v = PRESETS[p];
@@ -758,27 +750,27 @@ export default function ApertureWavefield() {
   ];
 
   return (
-    <div style={{ background: C.bg, color: C.text, fontFamily: C.sans, padding: "16px 18px", minHeight: "100vh", boxSizing: "border-box" }}>
+    <div style={{ color: C.ink, fontFamily: C.sans }}>
       <div style={{ marginBottom: 14 }}>
-        <h1 style={{ fontFamily: C.mono, fontSize: 16, fontWeight: 600, color: C.amber, margin: 0, letterSpacing: "0.05em" }}>
-          APERTURE WAVEFIELD · v2 — CURVED MOUTHS
+        <h1>
+          Aperture wavefield <span style={{ fontWeight: 400, fontSize: 16, fontFamily: C.mono, color: C.inkMuted }}>v2 · curved mouths</span>
         </h1>
-        <div style={{ fontSize: 11, color: C.textDim, marginTop: 2 }}>
+        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6 }}>
           Mouth curvature by geometry, not imposed phase · N_F = (w/2)·sinα/λ is the constant-directivity switch
         </div>
       </div>
 
-      <div style={{ ...card, paddingTop: 11, paddingBottom: 6 }}>
+      <div className="p-sheet" style={{ ...card, paddingTop: 11, paddingBottom: 6 }}>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
           <span style={{ ...secTitle, marginBottom: 0 }}>Start from</span>
           {Object.keys(PRESETS).map((p) => (
-            <button key={p} onClick={() => applyPreset(p)} style={btn(false, C.blue)}>{p}</button>
+            <button key={p} onClick={() => applyPreset(p)} className="p-chip" style={btn()}>{p}</button>
           ))}
         </div>
       </div>
 
       {/* MOUTH */}
-      <div style={card}>
+      <div className="p-sheet" style={card}>
         <div style={secTitle}>Mouth wavefront</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "0 12px", alignItems: "end" }}>
           <div style={{ marginBottom: 10 }}>
@@ -787,12 +779,10 @@ export default function ApertureWavefield() {
                 {alpha === 0 ? "flat piston" : `${fmt(2 * alpha, 0)}° coverage`}
               </span>
             </label>
-            <input type="range" min={0} max={75} step={0.5} value={alpha}
-              onChange={(e) => setAlpha(parseFloat(e.target.value))}
-              style={{ width: "100%", accentColor: C.violet }} />
+            <div className="p-slider" style={{ width: "100%", "--v": `${((alpha) - (0)) / ((75) - (0)) * 100}%` }}><div className="p-slot"><div className="p-fill" /></div><input type="range" min={0} max={75} step={0.5} value={alpha} onChange={(e) => setAlpha(parseFloat(e.target.value))} /></div>
             <div style={{ display: "flex", gap: 4, marginTop: 4 }}>
               {[0, 15, 20, 30, 45, 60].map((v) => (
-                <button key={v} onClick={() => setAlpha(v)} style={btn(Math.abs(alpha - v) < 0.3, C.violet)}>
+                <button key={v} onClick={() => setAlpha(v)} className="p-chip" aria-pressed={Math.abs(alpha - v) < 0.3} style={btn()}>
                   {v === 0 ? "flat" : `${v}°`}
                 </button>
               ))}
@@ -801,15 +791,15 @@ export default function ApertureWavefield() {
           <NumInput label="Mouth width w (chord)" value={width} onChange={setWidth} unit="mm" min={1} max={1200} step={1} accent={C.amber} />
           <NumInput label="Frequency" value={freq} onChange={setFreq} unit="Hz" min={50} max={20000} step={50} accent={C.cyan} />
           <div style={{ display: "flex", gap: 6, marginBottom: 14, flexWrap: "wrap" }}>
-            <button onClick={() => setFreq(Math.round(fCD * 0.4))} style={btn(false, C.cyan)}>0.4 f_CD</button>
-            <button onClick={() => setFreq(Math.round(fCD))} style={btn(false, C.cyan)}>f_CD</button>
-            <button onClick={() => setFreq(Math.round(fCD * 3))} style={btn(false, C.cyan)}>3 f_CD</button>
+            <button onClick={() => setFreq(Math.round(fCD * 0.4))} className="p-chip" style={btn()}>0.4 f_CD</button>
+            <button onClick={() => setFreq(Math.round(fCD))} className="p-chip" style={btn()}>f_CD</button>
+            <button onClick={() => setFreq(Math.round(fCD * 3))} className="p-chip" style={btn()}>3 f_CD</button>
           </div>
         </div>
       </div>
 
       {/* ARRAY */}
-      <div style={card}>
+      <div className="p-sheet" style={card}>
         <div style={secTitle}>Array geometry {N < 2 && <span style={{ color: C.textMuted, textTransform: "none", letterSpacing: 0 }}>· single aperture, array terms inactive</span>}</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "0 12px" }}>
           <NumInput label="Cells N" value={N} onChange={setN} min={1} max={40} step={1} accent={C.amber} />
@@ -820,9 +810,9 @@ export default function ApertureWavefield() {
         {N > 1 && (
           <div style={{ borderTop: `1px solid ${C.border}`, paddingTop: 9, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
             <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Snap w to:</span>
-            <button onClick={() => setWidth(pitch)} style={btn(Math.abs(fill - 1) < 0.005, C.green)}>gapless</button>
-            <button onClick={() => setWidth(Math.round(pitch * 0.95))} style={btn(false, C.green)}>0.95 d</button>
-            <button onClick={() => setWidth(Math.round(pitch * 0.8))} style={btn(false, C.green)}>0.80 d</button>
+            <button onClick={() => setWidth(pitch)} className="p-chip" aria-pressed={Math.abs(fill - 1) < 0.005} style={btn()}>gapless</button>
+            <button onClick={() => setWidth(Math.round(pitch * 0.95))} className="p-chip" style={btn()}>0.95 d</button>
+            <button onClick={() => setWidth(Math.round(pitch * 0.8))} className="p-chip" style={btn()}>0.80 d</button>
             <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono, marginLeft: 6 }}>
               arc radius {fan > 0 ? `${fmt(fanR, 0)} mm · Δφ ${fmt(dphi * DEG, 2)}°` : "straight"}
             </span>
@@ -831,12 +821,12 @@ export default function ApertureWavefield() {
       </div>
 
       {/* FIELD */}
-      <div style={card}>
+      <div className="p-sheet" style={card}>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center", marginBottom: 10 }}>
           <span style={{ ...secTitle, marginBottom: 0 }}>Pressure field</span>
           <div style={{ display: "flex", gap: 6 }}>
-            <button onClick={() => setMapMode("instant")} style={btn(mapMode === "instant", C.amber)}>Wavefronts</button>
-            <button onClick={() => setMapMode("mag")} style={btn(mapMode === "mag", C.amber)}>Magnitude (dB)</button>
+            <button onClick={() => setMapMode("instant")} className="p-chip" aria-pressed={mapMode === "instant"} style={btn()}>Wavefronts</button>
+            <button onClick={() => setMapMode("mag")} className="p-chip" aria-pressed={mapMode === "mag"} style={btn()}>Magnitude (dB)</button>
           </div>
           {mapMode === "instant" && (
             <label style={{ display: "flex", alignItems: "center", gap: 5, cursor: "pointer", fontSize: 12 }}>
@@ -848,7 +838,7 @@ export default function ApertureWavefield() {
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
               <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Shown at</span>
               {SHOW_SPEEDS.map((v) => (
-                <button key={v} onClick={() => setVShow(v)} style={btn(vShow === v, C.amber)}>{v} m/s</button>
+                <button key={v} onClick={() => setVShow(v)} className="p-chip" aria-pressed={vShow === v} style={btn()}>{v} m/s</button>
               ))}
             </div>
           )}
@@ -858,13 +848,12 @@ export default function ApertureWavefield() {
           </label>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Gain</span>
-            <input type="range" min={0.2} max={6} step={0.1} value={gain}
-              onChange={(e) => setGain(parseFloat(e.target.value))} style={{ width: 90, accentColor: C.amber }} />
+            <div className="p-slider" style={{ width: 90, "--v": `${((gain) - (0.2)) / ((6) - (0.2)) * 100}%` }}><div className="p-slot"><div className="p-fill" /></div><input type="range" min={0.2} max={6} step={0.1} value={gain} onChange={(e) => setGain(parseFloat(e.target.value))} /></div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Detail</span>
             {[220, 300, 400].map((g) => (
-              <button key={g} onClick={() => setGridW(g)} style={btn(gridW === g, C.blue)}>
+              <button key={g} onClick={() => setGridW(g)} className="p-chip" aria-pressed={gridW === g} style={btn()}>
                 {g === 220 ? "fast" : g === 300 ? "med" : "fine"}
               </button>
             ))}
@@ -962,7 +951,7 @@ export default function ApertureWavefield() {
 
 
       {/* POLAR MAP */}
-      <div style={card}>
+      <div className="p-sheet" style={card}>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center", marginBottom: 10 }}>
           <span style={{ ...secTitle, marginBottom: 0 }}>Polar map</span>
           <label style={{ display: "flex", alignItems: "center", gap: 5, cursor: "pointer", fontSize: 12 }}>
@@ -971,19 +960,19 @@ export default function ApertureWavefield() {
           </label>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Reference</span>
-            <button onClick={() => setMapNorm("axis")} style={btn(mapNorm === "axis", C.amber)}>on-axis</button>
-            <button onClick={() => setMapNorm("peak")} style={btn(mapNorm === "peak", C.amber)}>peak</button>
+            <button onClick={() => setMapNorm("axis")} className="p-chip" aria-pressed={mapNorm === "axis"} style={btn()}>on-axis</button>
+            <button onClick={() => setMapNorm("peak")} className="p-chip" aria-pressed={mapNorm === "peak"} style={btn()}>peak</button>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Span</span>
             {[18, 30, 42].map((v) => (
-              <button key={v} onClick={() => setMapSpan(v)} style={btn(mapSpan === v, C.blue)}>{v} dB</button>
+              <button key={v} onClick={() => setMapSpan(v)} className="p-chip" aria-pressed={mapSpan === v} style={btn()}>{v} dB</button>
             ))}
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
             <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Resolution</span>
             {Object.entries(MAP_RES).map(([r, [nf, na]]) => (
-              <button key={r} onClick={() => setMapRes(r)} style={btn(mapRes === r, C.blue)}>{nf}×{na}</button>
+              <button key={r} onClick={() => setMapRes(r)} className="p-chip" aria-pressed={mapRes === r} style={btn()}>{nf}×{na}</button>
             ))}
           </div>
           <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>far field · direct sum per band</span>
@@ -1123,7 +1112,7 @@ export default function ApertureWavefield() {
       </div>
 
       {/* SWEEP */}
-      <div style={card}>
+      <div className="p-sheet" style={card}>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center", marginBottom: 8 }}>
           <span style={{ ...secTitle, marginBottom: 0 }}>Beamwidth vs frequency</span>
           <label style={{ display: "flex", alignItems: "center", gap: 5, cursor: "pointer", fontSize: 12 }}>
@@ -1191,13 +1180,13 @@ export default function ApertureWavefield() {
       </div>
 
       {/* POLAR */}
-      <div style={card}>
+      <div className="p-sheet" style={card}>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center", marginBottom: 8 }}>
           <span style={{ ...secTitle, marginBottom: 0 }}>Polar response</span>
           <div style={{ width: 145 }}>
             <NumInput label="Listening radius" value={rObs} onChange={setRObs} unit="m" min={0.05} max={200} step={0.1} accent={C.green} />
           </div>
-          <button onClick={() => setRObs(parseFloat(Math.max(rFF, 0.05).toFixed(2)))} style={btn(false, C.cyan)}>jump to far field</button>
+          <button onClick={() => setRObs(parseFloat(Math.max(rFF, 0.05).toFixed(2)))} className="p-chip" style={btn()}>jump to far field</button>
           <label style={{ display: "flex", alignItems: "center", gap: 5, cursor: "pointer", fontSize: 12 }}>
             <input type="checkbox" checked={showEF} onChange={(e) => setShowEF(e.target.checked)} style={{ accentColor: C.violet }} />
             <span style={{ color: C.violet }}>Single cell</span>
@@ -1270,7 +1259,7 @@ export default function ApertureWavefield() {
       {/* METRICS */}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: 8, marginBottom: 14 }}>
         {metrics.map((it, i) => (
-          <div key={i} style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 5, padding: "8px 10px" }}>
+          <div key={i} className="p-metric">
             <div style={{ fontSize: 10, color: C.textDim, marginBottom: 3 }}>{it.label}</div>
             <div style={{ fontSize: 15, fontFamily: C.mono, fontWeight: 600, color: it.color || C.text }}>{it.value}</div>
             {it.sub && <div style={{ fontSize: 10, color: it.color || C.textMuted, marginTop: 1 }}>{it.sub}</div>}

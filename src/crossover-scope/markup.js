@@ -9,14 +9,14 @@
 // tool's "./index.html" into a redirect to the tool itself, not its section.
 export default String.raw`
 <div class="wrap">
-  <nav class="back"><a href="../">&larr; back to the list</a></nav>
+  <nav class="back p-crumbs"><a href="../">&larr; back to the list</a></nav>
   <header>
-    <h1>Crossover Scope <span>LP + HP = ?</span></h1>
-    <p>Pick a filter family and order, then watch the same split from four angles: level, delay, phasors and the waveform itself. All four views share one probe frequency.</p>
+    <h1>Crossover scope <span>LP + HP = ?</span></h1>
+    <p class="p-lede">Pick a filter family and order, then watch the same split from four angles: level, delay, phasors and the waveform itself. All four views share one probe frequency.</p>
   </header>
 
   <div class="app">
-    <aside class="rail" aria-label="Controls">
+    <aside class="rail p-sheet" aria-label="Controls">
       <div class="group">
         <div class="label">Filter family</div>
         <div class="seg" id="typeSeg">
@@ -32,11 +32,11 @@ export default String.raw`
       </div>
       <div class="group">
         <label class="label" for="fc">Crossover fc <output id="fcVal"></output></label>
-        <input type="range" id="fc" min="0" max="1000" step="1">
+        <div class="p-slider"><div class="p-slot"><div class="p-fill"></div></div><input type="range" id="fc" min="0" max="1000" step="1"></div>
       </div>
       <div class="group">
         <label class="label" for="fsel">Probe / test frequency <output id="fselVal"></output></label>
-        <input type="range" id="fsel" min="0" max="1000" step="1">
+        <div class="p-slider"><div class="p-slot"><div class="p-fill"></div></div><input type="range" id="fsel" min="0" max="1000" step="1"></div>
         <p class="sub">You can also drag across the level or delay chart.</p>
       </div>
       <div class="divider"></div>
@@ -65,11 +65,11 @@ export default String.raw`
       </div>
       <div class="group">
         <label class="label" for="dLP">Low-pass path delay <output id="dLPVal"></output></label>
-        <input type="range" id="dLP" min="0" max="20" step="0.1">
+        <div class="p-slider"><div class="p-slot"><div class="p-fill"></div></div><input type="range" id="dLP" min="0" max="20" step="0.1"></div>
       </div>
       <div class="group">
         <label class="label" for="dHP">High-pass path delay <output id="dHPVal"></output></label>
-        <input type="range" id="dHP" min="0" max="20" step="0.1">
+        <div class="p-slider"><div class="p-slot"><div class="p-fill"></div></div><input type="range" id="dHP" min="0" max="20" step="0.1"></div>
         <p class="sub">A tapped horn's folded path acts like extra low-pass delay. Delaying the high-pass by the same amount re-aligns them.</p>
       </div>
       <div class="divider"></div>
@@ -90,7 +90,7 @@ export default String.raw`
     </aside>
 
     <main class="plots">
-      <section class="panel wide">
+      <section class="p-sheet panel wide">
         <div class="ph"><h2>Level</h2>
           <div class="keys"><span><span class="sw lp"></span> LP</span><span><span class="sw hp"></span> HP</span><span><span class="sw sum"></span> LP + HP</span></div>
         </div>
@@ -98,7 +98,7 @@ export default String.raw`
         <p class="cap">Each curve is <code>20·log₁₀|H(f)|</code>. The sum is the <em>complex</em> sum <code>H_LP + H_HP</code>, so it depends on phase as well as level. Linkwitz-Riley puts both sides at −6 dB (amplitude 0.5) at fc, in phase, so 0.5 + 0.5 = 1.0 and the sum is flat.</p>
       </section>
 
-      <section class="panel">
+      <section class="p-sheet panel">
         <div class="ph"><h2 id="gdTitle">Group delay</h2>
           <div class="seg" id="gdSeg">
             <button type="button" data-gd="gd">Group delay</button>
@@ -109,7 +109,7 @@ export default String.raw`
         <p class="cap" id="gdCap"></p>
       </section>
 
-      <section class="panel">
+      <section class="p-sheet panel">
         <div class="ph"><h2>Phasors at the probe</h2>
           <button type="button" class="btn" id="spinBtn">Pause</button>
         </div>
@@ -117,7 +117,7 @@ export default String.raw`
         <p class="cap">Each output is an arrow: length is amplitude, angle is phase. The high-pass arrow starts where the low-pass arrow ends, so the dark arrow from the centre is what you hear. On the right, the same arrows unrolled into the steady-state sine waves: vertical height of each arrow traced over time.</p>
       </section>
 
-      <section class="panel wide">
+      <section class="p-sheet panel wide">
         <div class="ph"><h2>Waveform</h2>
           <div class="keys"><span><span class="sw in"></span> input</span><span><span class="sw lp"></span> LP out</span><span><span class="sw hp"></span> HP out</span><span><span class="sw sum"></span> LP + HP</span></div>
         </div>
@@ -125,7 +125,7 @@ export default String.raw`
         <p class="cap" id="waveCap"></p>
       </section>
 
-      <section class="panel wide readout">
+      <section class="p-sheet panel wide readout">
         <div class="ph"><h2 id="roTitle">At the probe frequency</h2></div>
         <div style="overflow-x:auto">
           <table class="rtab">

@@ -42,6 +42,20 @@ lesson from the Ginkgo side — where it reached 3650 lines, about 65k tokens
 before anyone had typed anything — is that nothing enforces brevity except
 deciding to.
 
+## The look: /_site/paper.css, served by the hub
+
+Every entry page links `/_site/paper.css` and has `<body class="paper">`. That
+stylesheet, in the hub (`mcpjk/macapeh.com`, `public/_site/`), is the ONLY
+place the site's look is edited; its rules are `macapeh.com/_site/STYLE.md`
+and every part is drawn on `/_site/specimen.html`. In a tool: panels are
+`className="p-sheet"`, toggles `className="p-chip"` with `aria-pressed`,
+inputs `className="p-well"`, sliders the layered `.p-slider` markup with
+`--v` set from the value, readout tiles `.p-metric`. Inline styles are for
+layout and plot marks only. Plots are flat ink on a sheet; colour them from
+`C` (below). Nothing here copies paper.css: `npm run dev`/`preview` proxy
+`/_site` to macapeh.com, or to `SITE_ORIGIN=http://localhost:8788` for a
+local hub.
+
 ## Layout
 
 ```
@@ -180,7 +194,11 @@ Do not hand-edit hexes — that is how a ramp stops being a ramp.
 
 ### Why the values are what they are
 
-The active theme comes from a traditional Japanese colour plate — 千草鼠
+The active theme is `paper` (2026-12-05): its grounds and inks copy
+paper.css's tokens, which are their source, and its series are washi's,
+below. Against the sheet the weakest series (series1) is 3.12:1, so plots sit
+on a sheet, never on the desk. The washi theme comes from a traditional
+Japanese colour plate — 千草鼠
 chigusa-nezumi, 砥粉色 tonoko-iro, 媚茶色 kobicha-iro, 黒色 kuro, on washi paper.
 
 Those four are used as a **hue family, not as literal values**. As printed they
