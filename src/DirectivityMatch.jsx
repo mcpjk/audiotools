@@ -147,11 +147,7 @@ const fmt = (v, dec = 1) => {
   return v.toFixed(dec);
 };
 
-const sInput = {
-  background: C.surfaceAlt, border: `1px solid ${C.border}`, borderRadius: 4,
-  color: C.text, padding: "6px 8px", fontFamily: C.mono, fontSize: 13,
-  width: "100%", boxSizing: "border-box", outline: "none",
-};
+const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 const sLabel = {
   fontSize: 11, color: C.textDim, fontFamily: C.sans,
   marginBottom: 3, display: "block", letterSpacing: "0.03em",
@@ -171,7 +167,7 @@ function NumInput({ label, value, onChange, unit, min, max, step: s = 1, accent 
       <input type="number" value={local} min={min} max={max} step={s}
         onChange={(e) => setLocal(e.target.value)} onBlur={commit}
         onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }}
-        style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
+        className="p-well" style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
     </div>
   );
 }
@@ -322,17 +318,12 @@ export default function DirectivityMatch() {
     URL.revokeObjectURL(url);
   };
 
-  const card = { background: C.surface, border: `1px solid ${C.border}`, borderRadius: 6, padding: 14, marginBottom: 14 };
-  const secTitle = { fontSize: 11, fontWeight: 600, color: C.textDim, marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.08em" };
-  const btn = (active, col) => ({
-    background: active ? col + "20" : "transparent",
-    border: `1px solid ${active ? col : C.border}`,
-    borderRadius: 3, color: active ? col : C.textDim, fontSize: 10,
-    padding: "3px 10px", cursor: "pointer", fontFamily: C.mono,
-  });
+  const card = { display: "block", padding: 14, marginBottom: 14 }; // look: .p-sheet in /_site/paper.css
+  const secTitle = { fontSize: 14, fontWeight: 800, fontFamily: C.sans, color: C.ink, marginBottom: 10 };
+  const btn = () => ({ fontSize: 11, padding: "4px 9px" }); // look: .p-chip; selected = aria-pressed
 
   const Plot = ({ title, syf, keys, yTicks, yLabel, unit }) => (
-    <div style={{ ...card, paddingBottom: 6 }}>
+    <div className="p-sheet" style={{ ...card, paddingBottom: 6 }}>
       <div style={{ display: "flex", gap: 14, alignItems: "center", marginBottom: 6, flexWrap: "wrap" }}>
         <span style={secTitle}>{title}</span>
       </div>
@@ -376,18 +367,18 @@ export default function DirectivityMatch() {
   );
 
   return (
-    <div style={{ background: C.bg, color: C.text, fontFamily: C.sans, padding: "16px 18px", minHeight: "100vh", boxSizing: "border-box" }}>
+    <div style={{ color: C.ink, fontFamily: C.sans }}>
       <div style={{ marginBottom: 14 }}>
-        <h1 style={{ fontFamily: C.mono, fontSize: 16, fontWeight: 600, color: C.amber, margin: 0, letterSpacing: "0.05em" }}>
-          DIRECTIVITY MATCH
+        <h1>
+          Directivity match
         </h1>
-        <div style={{ fontSize: 11, color: C.textDim, marginTop: 2 }}>
+        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6 }}>
           −6 dB coverage and directivity index through crossover · piston cone vs pattern-controlled horn
         </div>
       </div>
 
       {/* HORN */}
-      <div style={card}>
+      <div className="p-sheet" style={card}>
         <div style={secTitle}>Horn</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "0 12px" }}>
           <NumInput label="Nominal coverage H" value={hornNomH} onChange={setHornNomH} unit="°" min={20} max={180} step={5} accent={C.amber} />
@@ -399,7 +390,7 @@ export default function DirectivityMatch() {
       </div>
 
       {/* CONES */}
-      <div style={card}>
+      <div className="p-sheet" style={card}>
         <div style={secTitle}>Cone below the horn</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "0 12px" }}>
           <NumInput label="Effective cone ⌀" value={coneDia} onChange={setConeDia} unit="mm" min={30} max={600} step={5} accent={C.blue} />
@@ -419,15 +410,15 @@ export default function DirectivityMatch() {
         )}
         <div style={{ borderTop: `1px solid ${C.border}`, paddingTop: 10, marginTop: 4, display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
           <span style={{ fontSize: 11, color: C.textDim }}>Plane shown:</span>
-          <button onClick={() => setPlane("H")} style={btn(plane === "H", C.amber)}>Horizontal</button>
-          <button onClick={() => setPlane("V")} style={btn(plane === "V", C.amber)}>Vertical</button>
+          <button onClick={() => setPlane("H")} className="p-chip" aria-pressed={plane === "H"} style={btn()}>Horizontal</button>
+          <button onClick={() => setPlane("V")} className="p-chip" aria-pressed={plane === "V"} style={btn()}>Vertical</button>
           {suggestedFx && (
-            <button onClick={() => setFx(Math.round(suggestedFx / 10) * 10)} style={{ ...btn(false, C.green), color: C.green, borderColor: C.green }}>
+            <button onClick={() => setFx(Math.round(suggestedFx / 10) * 10)} className="p-chip" style={btn()}>
               Snap Fx to match ({fmt(suggestedFx, 0)} Hz)
             </button>
           )}
           {use3way && suggestedFx2 && (
-            <button onClick={() => setFx2(Math.round(suggestedFx2 / 10) * 10)} style={{ ...btn(false, C.green), color: C.green, borderColor: C.green }}>
+            <button onClick={() => setFx2(Math.round(suggestedFx2 / 10) * 10)} className="p-chip" style={btn()}>
               Snap Fx2 ({fmt(suggestedFx2, 0)} Hz)
             </button>
           )}
@@ -465,7 +456,7 @@ export default function DirectivityMatch() {
               ]
             : []),
         ].map((it, i) => (
-          <div key={i} style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 5, padding: "8px 10px" }}>
+          <div key={i} className="p-metric">
             <div style={{ fontSize: 10, color: C.textDim, marginBottom: 3 }}>{it.label}</div>
             <div style={{ fontSize: 15, fontFamily: C.mono, fontWeight: 600, color: it.color || C.text }}>{it.value}</div>
             {it.sub && <div style={{ fontSize: 10, color: it.color || C.textMuted, marginTop: 1 }}>{it.sub}</div>}
@@ -503,7 +494,7 @@ export default function DirectivityMatch() {
         {use3way && <span style={{ fontSize: 10, color: C.cyan }}>╌ Woofer</span>}
         <span style={{ fontSize: 10, color: C.white }}>╌ Chosen crossover</span>
         <span style={{ fontSize: 10, color: C.green }}>┊ Matched crossover</span>
-        <button onClick={exportCSV} style={{ ...btn(false, C.blue), color: C.blue }}>Export CSV</button>
+        <button onClick={exportCSV} className="p-chip" style={btn()}>Export CSV</button>
       </div>
 
       {/* NOTES */}

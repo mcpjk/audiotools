@@ -82,11 +82,7 @@ const PRESETS = {
   custom: { name: "Custom" },
 };
 
-const sInput = {
-  background: C.panelAlt, border: `1px solid ${C.border}`, borderRadius: 4,
-  color: C.ink, padding: "6px 8px", fontFamily: C.mono, fontSize: 13,
-  width: "100%", boxSizing: "border-box", outline: "none",
-};
+const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 const sLabel = {
   fontSize: 11, color: C.inkDim, fontFamily: C.sans,
   marginBottom: 3, display: "block", letterSpacing: "0.03em",
@@ -106,7 +102,7 @@ function NumInput({ label, value, onChange, unit, min, max, step = 1, accent }) 
       <input type="number" value={local} min={min} max={max} step={step}
         onChange={(e) => setLocal(e.target.value)} onBlur={commit}
         onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }}
-        style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
+        className="p-well" style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
     </div>
   );
 }
@@ -115,7 +111,7 @@ function Select({ label, value, onChange, options }) {
   return (
     <div style={{ marginBottom: 10 }}>
       <label style={sLabel}>{label}</label>
-      <select value={value} onChange={(e) => onChange(e.target.value)} style={sInput}>
+      <select value={value} onChange={(e) => onChange(e.target.value)} className="p-well" style={sInput}>
         {options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
       </select>
     </div>
@@ -289,8 +285,8 @@ export default function LineArraySPL() {
   }, [widthPos, rs[0], rs[1], rs[2], xs, opts, Wroom, fGrating]);
 
   // ── layout ──
-  const card = { background: C.panel, border: `1px solid ${C.border}`, borderRadius: 6, padding: 14, marginBottom: 14 };
-  const secTitle = { fontSize: 11, fontWeight: 600, color: C.inkDim, marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.08em" };
+  const card = { display: "block", padding: 14, marginBottom: 14 }; // look: .p-sheet in /_site/paper.css
+  const secTitle = { fontSize: 14, fontWeight: 800, fontFamily: C.sans, color: C.ink, marginBottom: 10 };
   const sub = { textTransform: "none", letterSpacing: 0, fontWeight: 400, color: C.inkMuted };
   const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))", gap: "0 12px" };
   const note = { fontSize: 10, color: C.inkMuted, marginTop: 8, lineHeight: 1.5 };
@@ -305,16 +301,16 @@ export default function LineArraySPL() {
   ];
 
   return (
-    <div style={{ background: C.page, color: C.ink, fontFamily: C.sans, padding: "16px 18px", minHeight: "100vh", boxSizing: "border-box" }}>
+    <div style={{ color: C.ink, fontFamily: C.sans }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <h1 style={{ fontFamily: C.mono, fontSize: 16, fontWeight: 600, color: C.accent, margin: 0, letterSpacing: "0.05em" }}>
-          LINE ARRAY SPL</h1>
-        <div style={{ fontSize: 11, color: C.inkDim, marginTop: 2, marginBottom: 14 }}>
+        <h1>
+          Line array SPL</h1>
+        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6, marginBottom: 14 }}>
           Maximum level from a wall-to-wall row of small drivers — the side walls mirror it into a longer line. Direct sound only; see the assumptions at the foot of the page.
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "0 14px" }}>
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Room · line</div>
             <div style={grid}>
               <NumInput label="Room width (wall to wall)" value={Wroom} onChange={setWroom} unit="m" min={0.2} max={30} step={0.1} />
@@ -324,7 +320,7 @@ export default function LineArraySPL() {
               <NumInput label="Air temperature" value={temp} onChange={setTemp} unit="°C" min={-10} max={45} />
             </div>
           </div>
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Driver</div>
             <div style={grid}>
               <Select label="Preset" value={preset} onChange={applyPreset} options={Object.entries(PRESETS).map(([k, v]) => [k, v.name])} />
@@ -340,7 +336,7 @@ export default function LineArraySPL() {
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "0 14px" }}>
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>System · programme</div>
             <div style={grid}>
               <NumInput label="Waveguide gain (assumed)" value={wg} onChange={setWg} unit="dB" min={0} max={20} step={0.5} />
@@ -353,7 +349,7 @@ export default function LineArraySPL() {
               <Select label="EQ'd flat at" value={refIdx} onChange={setRefIdx} options={[["0", "position A"], ["1", "position B"], ["2", "position C"]]} />
             </div>
           </div>
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Listeners · along the room</div>
             <div style={grid}>
               <NumInput label="Drop, line to ear" value={drop} onChange={setDrop} unit="m" min={0} max={20} step={0.1} />
@@ -365,17 +361,17 @@ export default function LineArraySPL() {
           </div>
         </div>
 
-        <div style={{ ...card, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
+        <div className="p-sheet" style={{ ...card, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(170px, 1fr))", gap: 12 }}>
           {stats.map((s) => (
             <div key={s.label}>
-              <div style={{ fontSize: 10, color: C.inkMuted, textTransform: "uppercase", letterSpacing: "0.06em" }}>{s.label}</div>
+              <div style={{ fontSize: 10, color: C.inkMuted, marginBottom: 2 }}>{s.label}</div>
               <div style={{ fontSize: 17, fontFamily: C.mono, color: C.ink, marginTop: 2 }}>{s.value}</div>
               <div style={{ fontSize: 10, color: C.inkDim }}>{s.sub}</div>
             </div>
           ))}
         </div>
 
-        <div style={card}>
+        <div className="p-sheet" style={card}>
           <div style={secTitle}>Broadband maximum · pink{tilt ? ` ${tilt > 0 ? "+" : ""}${tilt} dB/oct` : ""}, {fmtHz(fLo)}–{fmtHz(fHi)} Hz
             <span style={sub}> · unweighted, direct sound</span></div>
           {bb && (
@@ -409,7 +405,7 @@ export default function LineArraySPL() {
           )}
         </div>
 
-        <div style={card}>
+        <div className="p-sheet" style={card}>
           <div style={secTitle}>Single-tone ceiling vs frequency
             <span style={sub}> · one frequency at full power, ¹⁄₁₂-octave smoothed</span></div>
           <Plot series={toneCurves.map((pts, k) => ({ pts, color: posCols[k] }))}
@@ -420,7 +416,7 @@ export default function LineArraySPL() {
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))", gap: "0 14px" }}>
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Line gain vs distance
               <span style={sub}> · at {distF} Hz, re one driver at 1 m</span></div>
             <div style={{ maxWidth: 160 }}><NumInput label="Frequency" value={distF} onChange={setDistF} unit="Hz" min={50} max={16000} /></div>
@@ -438,7 +434,7 @@ export default function LineArraySPL() {
               { color: C.inkMuted, dash: "2 3", label: "−6 dB/doubling" },
             ]} />
           </div>
-          <div style={card}>
+          <div className="p-sheet" style={card}>
             <div style={secTitle}>Across the width
               <span style={sub}> · re the average across the width</span></div>
             <div style={{ maxWidth: 160 }}>

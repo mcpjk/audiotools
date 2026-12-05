@@ -88,11 +88,7 @@ const fmt = (v, dec = 1) => {
   return v.toPrecision(3);
 };
 
-const sInput = {
-  background: C.surfaceAlt, border: `1px solid ${C.border}`, borderRadius: 4,
-  color: C.text, padding: "6px 8px", fontFamily: C.mono, fontSize: 13,
-  width: "100%", boxSizing: "border-box", outline: "none",
-};
+const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 const sLabel = {
   fontSize: 11, color: C.textDim, fontFamily: C.sans,
   marginBottom: 3, display: "block", letterSpacing: "0.03em",
@@ -112,7 +108,7 @@ function NumInput({ label, value, onChange, unit, min, max, step: s = 1, accent 
       <input type="number" value={local} min={min} max={max} step={s}
         onChange={(e) => setLocal(e.target.value)} onBlur={commit}
         onKeyDown={(e) => { if (e.key === "Enter") e.target.blur(); }}
-        style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
+        className="p-well" style={{ ...sInput, ...(accent ? { borderColor: accent } : {}) }} />
     </div>
   );
 }
@@ -479,35 +475,31 @@ export default function AnnularFLHCalculator() {
     URL.revokeObjectURL(url);
   };
 
-  const card = { background: C.surface, border: `1px solid ${C.border}`, borderRadius: 6, padding: 14, marginBottom: 14 };
-  const secTitle = { fontSize: 11, fontWeight: 600, color: C.textDim, marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.08em" };
-  const btn = (active, col) => ({
-    background: active ? col + "20" : "transparent", border: `1px solid ${active ? col : C.border}`,
-    borderRadius: 3, color: active ? col : C.textDim, fontSize: 10, padding: "2px 8px",
-    cursor: "pointer", fontFamily: C.mono,
-  });
+  const card = { display: "block", padding: 14, marginBottom: 14 }; // look: .p-sheet in /_site/paper.css
+  const secTitle = { fontSize: 14, fontWeight: 800, fontFamily: C.sans, color: C.ink, marginBottom: 10 };
+  const btn = () => ({ fontSize: 11, padding: "4px 9px" }); // look: .p-chip; selected = aria-pressed
 
   const g = geom;
 
   return (
-    <div style={{ background: C.bg, color: C.text, fontFamily: C.sans, padding: "16px 18px", minHeight: "100vh", boxSizing: "border-box" }}>
+    <div style={{ color: C.ink, fontFamily: C.sans }}>
       <div style={{ marginBottom: 14 }}>
-        <h1 style={{ fontFamily: C.mono, fontSize: 16, fontWeight: 600, color: C.amber, margin: 0, letterSpacing: "0.05em" }}>
-          ANNULAR FLH — WALL-PRIMITIVE v2
+        <h1>
+          Annular FLH <span style={{ fontWeight: 400, fontSize: 16, fontFamily: C.mono, color: C.inkMuted }}>wall-primitive v2</span>
         </h1>
-        <div style={{ fontSize: 11, color: C.textDim, marginTop: 2 }}>
+        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6 }}>
           Three ply walls as face-line functions r(z) · areas, drawing & derived lengths all sample the same faces
         </div>
       </div>
 
       {geom.warnings.length > 0 && (
-        <div style={{ ...card, border: `1px solid ${C.red}`, background: C.red + "10" }}>
+        <div className="p-sheet" style={{ ...card, border: `1px solid ${C.red}`, background: C.red + "10" }}>
           {geom.warnings.map((w, i) => <div key={i} style={{ fontSize: 12, color: C.red }}>⚠ {w}</div>)}
         </div>
       )}
 
       {/* ACOUSTIC */}
-      <div style={card}>
+      <div className="p-sheet" style={card}>
         <div style={secTitle}>Acoustic & Global</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "0 12px" }}>
           <NumInput label="Target f_c" value={cutoffFreq} onChange={setCutoffFreq} unit="Hz" min={15} max={200} step={1} />
@@ -515,15 +507,14 @@ export default function AnnularFLHCalculator() {
           <NumInput label="Wall thickness" value={wallThk} onChange={setWallThk} unit="mm" min={1} max={50} step={1} />
           <div style={{ marginBottom: 10 }}>
             <label style={sLabel}>Hypex T <span style={{ color: C.amber, fontFamily: C.mono, fontSize: 10 }}>{tParam === 0 ? "cosh" : tParam === 1 ? "exp" : tParam}</span></label>
-            <input type="range" min={0} max={1.5} step={0.01} value={tParam}
-              onChange={(e) => setTParam(parseFloat(e.target.value))} style={{ width: "100%", accentColor: C.amber }} />
+            <div className="p-slider" style={{ width: "100%", "--v": `${((tParam) - (0)) / ((1.5) - (0)) * 100}%` }}><div className="p-slot"><div className="p-fill" /></div><input type="range" min={0} max={1.5} step={0.01} value={tParam} onChange={(e) => setTParam(parseFloat(e.target.value))} /></div>
           </div>
           <NumInput label="Resolution" value={resolution} onChange={setResolution} unit="pts/seg" min={20} max={300} step={10} />
         </div>
       </div>
 
       {/* GEOMETRY */}
-      <div style={card}>
+      <div className="p-sheet" style={card}>
         <div style={secTitle}>Geometry · nine inputs in path order (numbers match section view)</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "0 12px" }}>
           <NumInput label="1 · Throat radius" value={throatR} onChange={setThroatR} unit="mm" min={5} max={1000} step={1} accent={C.green} />
@@ -551,7 +542,7 @@ export default function AnnularFLHCalculator() {
       </div>
 
       {/* SECTION VIEW */}
-      <div style={card}>
+      <div className="p-sheet" style={card}>
         <div style={secTitle}>Cross-section (r–z half) · green numbers = inputs</div>
         {renderSection()}
         <div style={{ display: "flex", gap: 14, justifyContent: "center", marginTop: 4, flexWrap: "wrap" }}>
@@ -566,16 +557,16 @@ export default function AnnularFLHCalculator() {
       </div>
 
       {/* AREA VIEW */}
-      <div style={{ ...card, paddingBottom: 8 }}>
+      <div className="p-sheet" style={{ ...card, paddingBottom: 8 }}>
         <div style={{ display: "flex", gap: 16, flexWrap: "wrap", alignItems: "center", marginBottom: 10 }}>
           <span style={secTitle}>Area profile</span>
           <div style={{ display: "flex", gap: 6 }}>
-            <button onClick={() => setPlotMode("area")} style={btn(plotMode === "area", C.amber)}>Area (cm²)</button>
-            <button onClick={() => setPlotMode("radius")} style={btn(plotMode === "radius", C.amber)}>Eq. round r (mm)</button>
+            <button onClick={() => setPlotMode("area")} className="p-chip" aria-pressed={plotMode === "area"} style={btn()}>Area (cm²)</button>
+            <button onClick={() => setPlotMode("radius")} className="p-chip" aria-pressed={plotMode === "radius"} style={btn()}>Eq. round r (mm)</button>
           </div>
           <div style={{ display: "flex", gap: 6 }}>
-            <button onClick={() => setFoldMode("honest")} style={btn(foldMode === "honest", C.violet)}>Honest folds</button>
-            <button onClick={() => setFoldMode("smoothed")} style={btn(foldMode === "smoothed", C.violet)}>Smoothed</button>
+            <button onClick={() => setFoldMode("honest")} className="p-chip" aria-pressed={foldMode === "honest"} style={btn()}>Honest folds</button>
+            <button onClick={() => setFoldMode("smoothed")} className="p-chip" aria-pressed={foldMode === "smoothed"} style={btn()}>Smoothed</button>
           </div>
           <label style={{ display: "flex", alignItems: "center", gap: 5, cursor: "pointer", fontSize: 12 }}>
             <input type="checkbox" checked={showHypex} onChange={(e) => setShowHypex(e.target.checked)} style={{ accentColor: C.green }} />
@@ -643,7 +634,7 @@ export default function AnnularFLHCalculator() {
           { label: "Mouth adequacy", value: `${fmt(adequacy, 0)}%`, sub: adequacy >= 100 ? "✓ adequate" : "boundary-dependent", color: adequacy >= 100 ? C.green : C.amber },
           { label: "Hypex deviation", value: deviation != null ? fmt(deviation, 3) : "—", sub: "RMS log-area (phys. path)", color: C.textDim },
         ].map((it, i) => (
-          <div key={i} style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 5, padding: "8px 10px" }}>
+          <div key={i} className="p-metric">
             <div style={{ fontSize: 10, color: C.textDim, marginBottom: 3 }}>{it.label}</div>
             <div style={{ fontSize: 15, fontFamily: C.mono, fontWeight: 600, color: it.color || C.text }}>{it.value}</div>
             {it.sub && <div style={{ fontSize: 10, color: it.color || C.textMuted, marginTop: 1 }}>{it.sub}</div>}
@@ -652,10 +643,10 @@ export default function AnnularFLHCalculator() {
       </div>
 
       {/* SEGMENT TABLE */}
-      <div style={{ background: C.surface, border: `1px solid ${C.border}`, borderRadius: 6, overflow: "hidden", marginBottom: 14 }}>
+      <div className="p-sheet" style={{ display: "block", padding: 0, overflow: "hidden", marginBottom: 14 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "8px 12px", borderBottom: `1px solid ${C.border}` }}>
           <span style={secTitle}>Segments</span>
-          <button onClick={exportCSV} style={{ background: C.surfaceAlt, border: `1px solid ${C.border}`, borderRadius: 4, color: C.blue, fontSize: 11, padding: "3px 10px", cursor: "pointer", fontFamily: C.mono }}>Export CSV</button>
+          <button onClick={exportCSV} className="p-chip" style={{ fontSize: 11, padding: "3px 10px" }}>Export CSV</button>
         </div>
         <div style={{ overflowX: "auto" }}>
           <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: C.mono, fontSize: 12 }}>

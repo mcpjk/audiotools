@@ -23,18 +23,7 @@ const fmt = (v, dec = 1) => {
 // ═══════════════════════════════════════════════
 
 
-const sInput = {
-  background: C.surfaceAlt,
-  border: `1px solid ${C.border}`,
-  borderRadius: 4,
-  color: C.text,
-  padding: "6px 8px",
-  fontFamily: C.mono,
-  fontSize: 13,
-  width: "100%",
-  boxSizing: "border-box",
-  outline: "none",
-};
+const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 
 const sLabel = {
   fontSize: 11,
@@ -85,7 +74,7 @@ function NumInput({ label, value, onChange, unit, min, max, step: s = 1, style: 
         onChange={(e) => setLocal(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => { if (e.key === "Enter") { e.target.blur(); } }}
-        style={sInput}
+        className="p-well" style={sInput}
       />
     </div>
   );
@@ -369,46 +358,22 @@ export default function HornCalculator() {
       : `Hypex T = ${tParam}`;
 
   return (
-    <div
-      style={{
-        background: C.bg,
-        color: C.text,
-        fontFamily: C.sans,
-        padding: "16px 18px",
-        minHeight: "100vh",
-        boxSizing: "border-box",
-      }}
-    >
+    <div style={{ color: C.ink, fontFamily: C.sans }}>
       {/* Title */}
       <div style={{ marginBottom: 14 }}>
-        <h1
-          style={{
-            fontFamily: C.mono,
-            fontSize: 16,
-            fontWeight: 600,
-            color: C.amber,
-            margin: 0,
-            letterSpacing: "0.05em",
-          }}
-        >
-          HORN PROFILE CALCULATOR
-        </h1>
-        <div style={{ fontSize: 11, color: C.textDim, marginTop: 2 }}>
+        <h1>Horn profile calculator</h1>
+        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6 }}>
           Hypex family profiles · S(x) = S<sub>t</sub> × (cosh(mx) + T·sinh(mx))²
         </div>
       </div>
 
       {/* ── INPUTS ── */}
       <div
-        style={{
-          background: C.surface,
-          border: `1px solid ${C.border}`,
-          borderRadius: 6,
-          padding: 14,
+        className="p-sheet" style={{ display: "block", padding: 14,
           marginBottom: 14,
         }}
       >
-        <div style={{ fontSize: 11, fontWeight: 600, color: C.textDim, marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+        <div style={{ fontSize: 14, fontWeight: 800, color: C.ink, marginBottom: 10 }}>
           Geometry & Acoustics
         </div>
 
@@ -426,16 +391,7 @@ export default function HornCalculator() {
                       setThroatDia(rt_mm * 2);
                     setInputMode(mode);
                   }}
-                  style={{
-                    background: inputMode === mode ? C.amber + "20" : "transparent",
-                    border: `1px solid ${inputMode === mode ? C.amber : C.border}`,
-                    borderRadius: 3,
-                    color: inputMode === mode ? C.amber : C.textDim,
-                    fontSize: 10,
-                    padding: "2px 8px",
-                    cursor: "pointer",
-                    fontFamily: C.mono,
-                  }}
+                  className="p-chip" aria-pressed={inputMode === mode} style={{ fontSize: 11, padding: "2px 8px" }}
                 >
                   {mode === "diameter" ? "⌀" : "Area"}
                 </button>
@@ -464,15 +420,7 @@ export default function HornCalculator() {
                 {tLabel}
               </span>
             </label>
-            <input
-              type="range"
-              min={0}
-              max={1.5}
-              step={0.01}
-              value={tParam}
-              onChange={(e) => setTParam(parseFloat(e.target.value))}
-              style={{ width: "100%", accentColor: C.amber }}
-            />
+            <div className="p-slider" style={{ width: "100%", "--v": `${((tParam) - (0)) / ((1.5) - (0)) * 100}%` }}><div className="p-slot"><div className="p-fill" /></div><input type="range" min={0} max={1.5} step={0.01} value={tParam} onChange={(e) => setTParam(parseFloat(e.target.value))} /></div>
             <div style={{ display: "flex", gap: 4, marginTop: 4 }}>
               {[
                 { v: 0, l: "Cosh" },
@@ -482,16 +430,7 @@ export default function HornCalculator() {
                 <button
                   key={v}
                   onClick={() => setTParam(v)}
-                  style={{
-                    background: Math.abs(tParam - v) < 0.01 ? C.amber + "20" : "transparent",
-                    border: `1px solid ${Math.abs(tParam - v) < 0.01 ? C.amber : C.border}`,
-                    borderRadius: 3,
-                    color: Math.abs(tParam - v) < 0.01 ? C.amber : C.textDim,
-                    fontSize: 10,
-                    padding: "1px 8px",
-                    cursor: "pointer",
-                    fontFamily: C.mono,
-                  }}
+                  className="p-chip" aria-pressed={Math.abs(tParam - v) < 0.01} style={{ fontSize: 11, padding: "2px 8px" }}
                 >
                   {l}
                 </button>
@@ -503,7 +442,7 @@ export default function HornCalculator() {
                 max={2}
                 step={0.01}
                 onChange={(e) => setTParam(parseFloat(e.target.value) || 0)}
-                style={{ ...sInput, width: 54, padding: "1px 4px", fontSize: 11 }}
+                className="p-well" style={{ ...sInput, width: 54, padding: "1px 4px", fontSize: 11 }}
               />
             </div>
           </div>
@@ -520,16 +459,7 @@ export default function HornCalculator() {
                 <button
                   key={mode}
                   onClick={() => setLengthMode(mode)}
-                  style={{
-                    background: lengthMode === mode ? C.blue + "20" : "transparent",
-                    border: `1px solid ${lengthMode === mode ? C.blue : C.border}`,
-                    borderRadius: 3,
-                    color: lengthMode === mode ? C.blue : C.textDim,
-                    fontSize: 10,
-                    padding: "2px 8px",
-                    cursor: "pointer",
-                    fontFamily: C.mono,
-                  }}
+                  className="p-chip" aria-pressed={lengthMode === mode} style={{ fontSize: 11, padding: "2px 8px" }}
                 >
                   {l}
                 </button>
@@ -557,7 +487,7 @@ export default function HornCalculator() {
 
         {/* Comparison overlays */}
         <div style={{ borderTop: `1px solid ${C.border}`, paddingTop: 10, marginTop: 6 }}>
-          <div style={{ fontSize: 11, fontWeight: 600, color: C.textDim, marginBottom: 6, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+          <div style={{ fontSize: 14, fontWeight: 800, color: C.ink, marginBottom: 6 }}>
             Comparison Overlays
           </div>
           <div style={{ display: "flex", gap: 14, flexWrap: "wrap", alignItems: "center" }}>
@@ -576,7 +506,7 @@ export default function HornCalculator() {
                   max={60}
                   step={1}
                   onChange={(e) => setConicalAngle(parseFloat(e.target.value) || 15)}
-                  style={{ ...sInput, width: 44, padding: "1px 4px", fontSize: 11, display: "inline" }}
+                  className="p-well" style={{ ...sInput, width: 44, padding: "1px 4px", fontSize: 11, display: "inline" }}
                 />
               )}
               {showConical && <span style={{ fontSize: 10, color: C.textMuted }}>° half-angle</span>}
@@ -596,11 +526,7 @@ export default function HornCalculator() {
 
       {/* ── PROFILE PLOT ── */}
       <div
-        style={{
-          background: C.surface,
-          border: `1px solid ${C.border}`,
-          borderRadius: 6,
-          padding: "10px 6px 6px",
+        className="p-sheet" style={{ display: "block", padding: "10px 6px 6px",
           marginBottom: 14,
         }}
       >
@@ -741,15 +667,11 @@ export default function HornCalculator() {
 
       {/* ── POINT QUERY ── */}
       <div
-        style={{
-          background: C.surface,
-          border: `1px solid ${C.border}`,
-          borderRadius: 6,
-          padding: 14,
+        className="p-sheet" style={{ display: "block", padding: 14,
           marginBottom: 14,
         }}
       >
-        <div style={{ fontSize: 11, fontWeight: 600, color: C.textDim, marginBottom: 10, textTransform: "uppercase", letterSpacing: "0.08em" }}>
+        <div style={{ fontSize: 14, fontWeight: 800, color: C.ink, marginBottom: 10 }}>
           Section at Position
         </div>
         <div style={{ display: "flex", gap: 14, alignItems: "flex-end", flexWrap: "wrap" }}>
@@ -824,12 +746,7 @@ export default function HornCalculator() {
         ].map((item, i) => (
           <div
             key={i}
-            style={{
-              background: C.surface,
-              border: `1px solid ${C.border}`,
-              borderRadius: 5,
-              padding: "8px 10px",
-            }}
+            className="p-metric"
           >
             <div style={{ fontSize: 10, color: C.textDim, marginBottom: 3 }}>
               {item.label}
@@ -855,11 +772,7 @@ export default function HornCalculator() {
 
       {/* ── DATA TABLE ── */}
       <div
-        style={{
-          background: C.surface,
-          border: `1px solid ${C.border}`,
-          borderRadius: 6,
-          overflow: "hidden",
+        className="p-sheet" style={{ display: "block", overflow: "hidden",
           marginBottom: 14,
         }}
       >
@@ -873,28 +786,13 @@ export default function HornCalculator() {
           }}
         >
           <span
-            style={{
-              fontSize: 11,
-              fontWeight: 600,
-              color: C.textDim,
-              textTransform: "uppercase",
-              letterSpacing: "0.08em",
-            }}
+            style={{ fontSize: 14, fontWeight: 800, color: C.ink }}
           >
             Profile Data · {points.length} points
           </span>
           <button
             onClick={exportCSV}
-            style={{
-              background: C.surfaceAlt,
-              border: `1px solid ${C.border}`,
-              borderRadius: 4,
-              color: C.blue,
-              fontSize: 11,
-              padding: "3px 10px",
-              cursor: "pointer",
-              fontFamily: C.mono,
-            }}
+            className="p-chip" style={{ fontSize: 11, padding: "3px 10px" }}
           >
             Export CSV
           </button>

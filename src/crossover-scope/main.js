@@ -345,7 +345,12 @@ function syncUI(){
   $('dHP').value=S.dHP; $('dHPVal').textContent=S.dHP.toFixed(1)+' ms';
   $('sLP').checked=S.show.lp; $('sHP').checked=S.show.hp; $('sSum').checked=S.show.sum; $('sIn').checked=S.show.in;
   $('spinBtn').textContent=S.spin?'Pause':'Rotate';
+  syncSliders();
 }
+// layered sliders (paper.css): the coloured sheet under the slot shows the value
+function syncSliders(){ for(const el of document.querySelectorAll('.p-slider input'))
+  el.parentElement.style.setProperty('--v', (el.value-el.min)/(el.max-el.min)*100+'%'); }
+document.addEventListener('input', e=>{ if(e.target.closest('.p-slider')) syncSliders(); });
 let pending=false, needSim=true;
 function schedule(sim){ if(sim) needSim=true; if(pending) return; pending=true; requestAnimationFrame(render); }
 function render(){
@@ -375,7 +380,7 @@ function probeDrag(cv, pad){
   let down=false;
   const set=e=>{ const r=cv.getBoundingClientRect(), x=e.clientX-r.left, W=r.width-pad.L-pad.R;
     let f=xf(Math.max(pad.L,Math.min(r.width-pad.R,x)),pad.L,W); f=Math.max(FS_A,Math.min(FS_B,f));
-    S.fsel=f; $('fsel').value=logInv(f,FS_A,FS_B); $('fselVal').textContent=fmtF(f); schedule(true); };
+    S.fsel=f; $('fsel').value=logInv(f,FS_A,FS_B); $('fselVal').textContent=fmtF(f); syncSliders(); schedule(true); };
   cv.addEventListener('pointerdown',e=>{ down=true; try{cv.setPointerCapture(e.pointerId);}catch(_){} set(e); });
   cv.addEventListener('pointermove',e=>{ if(down) set(e); });
   const up=()=>{ down=false; };
