@@ -93,7 +93,7 @@ function diverge(t) { // t in [−1, 1]
 const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 const sLabel = {
   fontSize: 11, color: C.inkDim, fontFamily: C.sans,
-  marginBottom: 3, display: "block", letterSpacing: "0.03em",
+  marginBottom: 3, display: "block",
 };
 
 function NumInput({ label, value, onChange, unit, min, max, step = 1, accent }) {
@@ -246,8 +246,8 @@ function Slice({ title, h, v, fixed, dims, modes, sAvg, c, f, Q, band, range, po
 
   return (
     <div style={{ flex: "1 1 220px", minWidth: 0 }}>
-      <div style={{ fontSize: 11, color: C.inkDim, marginBottom: 4, fontFamily: C.mono }}>
-        {title} <span style={{ color: C.inkMuted }}>· {AX[fixedAxis]} = {fmt(fixed * 1000, 0)} mm</span>
+      <div style={{ fontSize: 11, color: C.inkDim, marginBottom: 4 }}>
+        {title} <span style={{ color: C.inkMuted }}>at {AX[fixedAxis]} = {fmt(fixed * 1000, 0)} mm</span>
       </div>
       <div style={{ position: "relative", width: cw, height: ch, cursor: "crosshair", maxWidth: "100%" }} onClick={pick}>
         <canvas ref={ref} style={{ width: cw, height: ch, imageRendering: "auto", display: "block",
@@ -260,8 +260,8 @@ function Slice({ title, h, v, fixed, dims, modes, sAvg, c, f, Q, band, range, po
           </g>
         </svg>
       </div>
-      <div style={{ fontSize: 10, color: C.inkMuted, marginTop: 3, fontFamily: C.mono }}>
-        → {hLabel} · ↑ {vLabel} · × quietest {fmt(field.min.db, 1)} dB
+      <div style={{ fontSize: 10, color: C.inkMuted, marginTop: 3 }}>
+        → {hLabel}, ↑ {vLabel}, × quietest {fmt(field.min.db, 1)} dB
       </div>
     </div>
   );
@@ -323,11 +323,11 @@ function Sweep({ pairs, c, Q, f, setF, pipe, fLo, fHi, modesForTicks }) {
       {pipe > 0 && pipe >= fLo && pipe <= fHi && (
         <g>
           <line x1={lx(pipe)} x2={lx(pipe)} y1={padT} y2={baseY} stroke={C.series5} strokeWidth={1} strokeDasharray="4 3" />
-          <text x={lx(pipe) + 4} y={padT + 10} fontSize={10} fill={C.series5} fontFamily={C.mono}>pipe mode</text>
+          <text x={lx(pipe) + 4} y={padT + 10} fontSize={10} fill={C.series5} fontFamily={C.sans}>pipe mode</text>
         </g>
       )}
       <line x1={lx(f)} x2={lx(f)} y1={padT} y2={baseY} stroke={C.reference} strokeWidth={1} />
-      <text x={padL - 30} y={padT + 4} fontSize={10} fill={C.inkDim} fontFamily={C.mono} transform={`rotate(-90 ${padL - 34} ${padT + 60})`}>dB re lumped</text>
+      <text x={padL - 30} y={padT + 4} fontSize={10} fill={C.inkDim} fontFamily={C.sans} transform={`rotate(-90 ${padL - 34} ${padT + 60})`}>dB re lumped</text>
     </svg>
   );
 }
@@ -418,7 +418,7 @@ export default function BoxModes() {
 
   const stats = [
     { label: "Internal volume", value: `${fmt(V * 1000, 1)} L`, sub: `c = ${fmt(c, 1)} m/s at ${temp} °C` },
-    { label: "1st axial modes", value: `${fmt(firstAxial[0], 0)} · ${fmt(firstAxial[1], 0)} · ${fmt(firstAxial[2], 0)} Hz`, sub: "across W · L · D, c/(2·dim)" },
+    { label: "1st axial modes", value: `${fmt(firstAxial[0], 0)} / ${fmt(firstAxial[1], 0)} / ${fmt(firstAxial[2], 0)} Hz`, sub: "across W / L / D, c/(2·dim)" },
     { label: "At port entrance", value: `${fmt(atPort, 1)} dB`, sub: `${band ? "⅓-oct RMS" : "single f"} around ${f} Hz, re lumped`, color: atPort > 0 ? C.series5 : C.series2 },
     { label: "At pipe-mode marker", value: atPipe == null ? "—" : `${fmt(atPipe, 1)} dB`, sub: pipe > 0 ? `${pipe} Hz, re lumped` : "set a marker", color: atPipe > 0 ? C.series5 : C.series2 },
   ];
@@ -426,14 +426,13 @@ export default function BoxModes() {
   return (
     <div style={{ color: C.ink, fontFamily: C.sans }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <h1>
-          Box modes</h1>
-        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6, marginBottom: 14 }}>
-          Standing-wave pressure inside a rectangular box, relative to the lumped (uniform) value — for placing a port entrance away from the modes that couple to the driver.
-        </div>
+        <h1>Box modes</h1>
+        <p className="p-lede" style={{ marginTop: 6, marginBottom: 14 }}>
+          Standing-wave pressure inside a rectangular box, relative to the lumped (uniform) value, for placing a port entrance away from the modes that couple to the driver.
+        </p>
 
         <div className="p-sheet" style={card}>
-          <div style={secTitle}>Box · internal</div>
+          <div style={secTitle}>Box, internal dimensions</div>
           <div style={grid}>
             <NumInput label="L — length (y, vertical)" value={Lmm} onChange={setLmm} unit="mm" min={50} max={3000} />
             <NumInput label="W — width (x)" value={Wmm} onChange={setWmm} unit="mm" min={50} max={3000} />
@@ -466,7 +465,7 @@ export default function BoxModes() {
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "0 14px" }}>
           <div className="p-sheet" style={card}>
-            <div style={secTitle}>Driver · rigid piston on a face</div>
+            <div style={secTitle}>Driver, a rigid piston on one face</div>
             <div style={grid}>
               <Select label="Mounted on" value={face} onChange={setFace}
                 options={[["front", "front baffle (z = 0)"], ["back", "back (z = D)"], ["left", "left (x = 0)"],
@@ -478,7 +477,7 @@ export default function BoxModes() {
             </div>
           </div>
           <div className="p-sheet" style={card}>
-            <div style={secTitle}>Port entrance · inner mouth</div>
+            <div style={secTitle}>Port entrance (inner mouth)</div>
             <div style={grid}>
               {[0, 1, 2].map((a) => (
                 <NumInput key={a} label={`Centre ${AXNAME[a]}`} value={portC[a]} onChange={setPortAxis(a)} unit="mm" min={0} max={dimMm[a]} accent={C.ink} />
@@ -510,29 +509,29 @@ export default function BoxModes() {
         <div className="p-sheet" style={card}>
           <div style={secTitle}>Pressure at the port entrance vs frequency
             <span style={{ textTransform: "none", letterSpacing: 0, fontWeight: 400, color: C.inkMuted }}>
-              {" "}· click to set frequency · ticks: modes, height = driver↔port coupling
-              (<span style={{ color: C.series1 }}>axial</span> · <span style={{ color: C.series3 }}>tangential</span> · <span style={{ color: C.inkMuted }}>oblique</span>)</span>
+              . Click to set the frequency. Ticks mark modes, their height the driver↔port coupling
+              (<span style={{ color: C.series1 }}>axial</span>, <span style={{ color: C.series3 }}>tangential</span>, <span style={{ color: C.inkMuted }}>oblique</span>).</span>
           </div>
           <Sweep pairs={pairs} c={c} Q={Q} f={f} setF={setF} pipe={pipe} fLo={fLo} fHi={fHi} modesForTicks={ticks} />
         </div>
 
         <div className="p-sheet" style={card}>
-          <div style={secTitle}>Slices through the port entrance · {f} Hz{band ? " ⅓-oct" : ""}
+          <div style={secTitle}>Slices through the port entrance at {f} Hz{band ? " (⅓-oct)" : ""}
             <span style={{ textTransform: "none", letterSpacing: 0, fontWeight: 400, color: C.inkMuted }}>
-              {" "}· <span style={{ color: C.series2 }}>quieter</span> / <span style={{ color: C.series5 }}>louder</span> than lumped · solid box = port mouth · dashed / bar = cone</span>
+              . <span style={{ color: C.series2 }}>Quieter</span> or <span style={{ color: C.series5 }}>louder</span> than lumped; the solid box is the port mouth, the dashed line or bar the cone.</span>
           </div>
           <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-            <Slice title="FRONT VIEW" h={0} v={1} fixed={portM[2]} dims={dims} modes={sliceModes} sAvg={sliceS} c={c}
+            <Slice title="Front view" h={0} v={1} fixed={portM[2]} dims={dims} modes={sliceModes} sAvg={sliceS} c={c}
               f={f} Q={Q} band={band} range={range} onPick={onPick} hLabel="x" vLabel="y"
               port={{ c: portM, normal: portNormal, a: portA / 1000, b: portB / 1000 }} driver={{ face, c: drvM, r: coneD / 2000 }} />
-            <Slice title="TOP VIEW" h={0} v={2} fixed={portM[1]} dims={dims} modes={sliceModes} sAvg={sliceS} c={c}
+            <Slice title="Top view" h={0} v={2} fixed={portM[1]} dims={dims} modes={sliceModes} sAvg={sliceS} c={c}
               f={f} Q={Q} band={band} range={range} onPick={onPick} hLabel="x" vLabel="z (front at bottom)" vUp={true}
               port={{ c: portM, normal: portNormal, a: portA / 1000, b: portB / 1000 }} driver={{ face, c: drvM, r: coneD / 2000 }} />
-            <Slice title="SIDE VIEW" h={2} v={1} fixed={portM[0]} dims={dims} modes={sliceModes} sAvg={sliceS} c={c}
+            <Slice title="Side view" h={2} v={1} fixed={portM[0]} dims={dims} modes={sliceModes} sAvg={sliceS} c={c}
               f={f} Q={Q} band={band} range={range} onPick={onPick} hLabel="z (front at left)" vLabel="y"
               port={{ c: portM, normal: portNormal, a: portA / 1000, b: portB / 1000 }} driver={{ face, c: drvM, r: coneD / 2000 }} />
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, fontSize: 10, color: C.inkMuted, fontFamily: C.mono }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, fontSize: 10, color: C.inkMuted }}>
             <span>−{range} dB</span>
             <div style={{ width: 160, height: 8, border: `1px solid ${C.border}`,
               background: `linear-gradient(to right, ${C.series2}, ${C.panel}, ${C.series5})` }} />
@@ -542,7 +541,7 @@ export default function BoxModes() {
         </div>
 
         <div className="p-sheet" style={card}>
-          <div style={secTitle}>Modes within ±½ octave of {f} Hz · strongest driver→port links first</div>
+          <div style={secTitle}>Modes within ±½ octave of {f} Hz, strongest driver→port links first</div>
           <div style={{ overflowX: "auto" }}>
             <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: C.mono, fontSize: 12 }}>
               <thead>
@@ -567,7 +566,7 @@ export default function BoxModes() {
               </tbody>
             </table>
           </div>
-          <div style={{ fontSize: 10, color: C.inkMuted, marginTop: 8, lineHeight: 1.5 }}>
+          <div style={{ fontSize: 10, color: C.inkMuted, marginTop: 8, lineHeight: 1.5, maxWidth: "80ch" }}>
             A mode links driver to port only if both ψ̄ are away from zero. ψ̄ is the mode shape averaged over the cone or the port mouth: ±1 at a pressure peak, 0 on a nodal plane.
             To kill a mode at the port, put the entrance on its nodal plane — or centre the driver so that its ψ̄ cone averages to zero.
           </div>

@@ -31,7 +31,6 @@ const sLabel = {
   fontFamily: C.sans,
   marginBottom: 3,
   display: "block",
-  letterSpacing: "0.03em",
 };
 
 // ═══════════════════════════════════════════════
@@ -362,9 +361,9 @@ export default function HornCalculator() {
       {/* Title */}
       <div style={{ marginBottom: 14 }}>
         <h1>Horn profile calculator</h1>
-        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6 }}>
-          Hypex family profiles · S(x) = S<sub>t</sub> × (cosh(mx) + T·sinh(mx))²
-        </div>
+        <p className="p-lede" style={{ marginTop: 6 }}>
+          Profiles from the Hypex family, S(x) = S<sub>t</sub>·(cosh(mx) + T·sinh(mx))².
+        </p>
       </div>
 
       {/* ── INPUTS ── */}
@@ -416,7 +415,7 @@ export default function HornCalculator() {
           <div style={{ marginBottom: 10 }}>
             <label style={sLabel}>
               T parameter{" "}
-              <span style={{ color: C.amber, fontFamily: C.mono, fontSize: 10 }}>
+              <span style={{ color: C.amber, fontSize: 10 }}>
                 {tLabel}
               </span>
             </label>
@@ -788,7 +787,7 @@ export default function HornCalculator() {
           <span
             style={{ fontSize: 14, fontWeight: 800, color: C.ink }}
           >
-            Profile Data · {points.length} points
+            Profile data, {points.length} points
           </span>
           <button
             onClick={exportCSV}
@@ -867,29 +866,22 @@ export default function HornCalculator() {
       </div>
 
       {/* ── REFERENCE NOTES ── */}
-      <div
-        style={{
-          fontSize: 10,
-          color: C.textMuted,
-          lineHeight: 1.6,
-          padding: "0 4px",
-          fontFamily: C.sans,
-        }}
-      >
-        <strong style={{ color: C.textDim }}>Formulas</strong> ·
-        Profile: S(x) = S<sub>t</sub>·(cosh(mx) + T·sinh(mx))² where m = 2πf<sub>c</sub>/c ·
-        Loading cutoff: mouth circumference = λ<sub>c</sub> →
-        D<sub>min</sub> = c/(πf<sub>c</sub>) ·
-        Pattern control: f<sub>lower</sub> ≈ c/(D·sin(θ/2)) ·
-        Tractrix: tangent length = R<sub>mouth</sub> = 1/m, fixed geometry ·
-        Wall angle: θ = arctan(dr/dx) ·
-        Flare rate: (1/S)(dS/dx)
-        <br />
-        <strong style={{ color: C.textDim }}>T parameter</strong> ·
-        T=0: hyperbolic (cosh²) — zero initial flare at the throat, largest throat impedance
-        overshoot ·
-        T=1: exponential — constant flare rate from the throat, smoothest throat loading ·
-        0&lt;T&lt;1: intermediate family blending both characteristics
+      <div className="p-notes">
+        <p><b>Formulas.</b></p>
+        <ul>
+          <li>Profile: S(x) = S<sub>t</sub>·(cosh(mx) + T·sinh(mx))², where m = 2πf<sub>c</sub>/c</li>
+          <li>Loading cutoff: mouth circumference = λ<sub>c</sub>, so D<sub>min</sub> = c/(πf<sub>c</sub>)</li>
+          <li>Pattern control: f<sub>lower</sub> ≈ c/(D·sin(θ/2))</li>
+          <li>Tractrix: tangent length = R<sub>mouth</sub> = 1/m, fixed geometry</li>
+          <li>Wall angle: θ = arctan(dr/dx)</li>
+          <li>Flare rate: (1/S)(dS/dx)</li>
+        </ul>
+        <p><b>T parameter.</b></p>
+        <ul>
+          <li>T = 0: hyperbolic (cosh²). Zero initial flare at the throat, largest throat impedance overshoot.</li>
+          <li>T = 1: exponential. Constant flare rate from the throat, smoothest throat loading.</li>
+          <li>0 &lt; T &lt; 1: intermediate, blending both.</li>
+        </ul>
       </div>
     </div>
   );

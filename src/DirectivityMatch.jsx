@@ -150,7 +150,7 @@ const fmt = (v, dec = 1) => {
 const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 const sLabel = {
   fontSize: 11, color: C.textDim, fontFamily: C.sans,
-  marginBottom: 3, display: "block", letterSpacing: "0.03em",
+  marginBottom: 3, display: "block",
 };
 
 function NumInput({ label, value, onChange, unit, min, max, step: s = 1, accent }) {
@@ -369,12 +369,10 @@ export default function DirectivityMatch() {
   return (
     <div style={{ color: C.ink, fontFamily: C.sans }}>
       <div style={{ marginBottom: 14 }}>
-        <h1>
-          Directivity match
-        </h1>
-        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6 }}>
-          −6 dB coverage and directivity index through crossover · piston cone vs pattern-controlled horn
-        </div>
+        <h1>Directivity match</h1>
+        <p className="p-lede" style={{ marginTop: 6 }}>
+          The −6 dB coverage and directivity index of a piston cone and a pattern-controlled horn, through crossover.
+        </p>
       </div>
 
       {/* HORN */}
@@ -465,7 +463,7 @@ export default function DirectivityMatch() {
       </div>
 
       <Plot
-        title={`−6 dB coverage angle · ${plane === "H" ? "horizontal" : "vertical"} plane`}
+        title={`−6 dB coverage angle, ${plane === "H" ? "horizontal" : "vertical"} plane`}
         syf={syAng}
         yTicks={[0, 30, 60, 90, 120, 150, 180]}
         yLabel="Coverage (° full angle)"
@@ -498,31 +496,37 @@ export default function DirectivityMatch() {
       </div>
 
       {/* NOTES */}
-      <div style={{ fontSize: 10, color: C.textMuted, lineHeight: 1.6, padding: "0 4px", fontFamily: C.sans }}>
-        <strong style={{ color: C.textDim }}>What the curves are</strong> · Cone: rigid circular piston in an infinite baffle,
-        2·J₁(ka·sinθ)/(ka·sinθ), −6 dB at ka·sinθ ≈ 2.215. Horn: the wider of (a) a rectangular aperture of the given mouth
-        dimension, −6 dB at sinθ = 0.6034·λ/D, and (b) the nominal wall-controlled angle. DI is Molloy's equation from the two
-        −6 dB full angles: DI = 10·log₁₀(180 / arcsin(sin(α/2)·sin(β/2))), which returns 3.01 dB for a hemisphere.
-        <br />
-        <strong style={{ color: C.textDim }}>What to trust</strong> · The <em>crossing point</em> of the two coverage curves and the
-        <em> size of the DI gap</em> at your chosen Fx are robust. Absolute coverage angles are not — see the limits below.
-        <br />
-        <strong style={{ color: C.textDim }}>Stated assumptions and their direction of error</strong> ·
-        Real cones flex near the top of their range and typically measure <em>wider</em> than piston theory, often by 10–20° in the
-        octave below breakup — so the blue curve is a conservative (too narrow) estimate, and the true matched crossover usually
-        sits a little <em>higher</em> than shown. Real CD horns over-widen slightly just below pattern control and narrow again in the
-        top octave; neither is modelled. Baffle step is ignored, so the far-left of the cone curve is not physical. Mouth is assumed
-        rectangular and baffled. Nothing here models how the two sources sum through crossover — the real system crossfades between
-        the curves over roughly an octave rather than switching at a line.
-        <br />
-        <strong style={{ color: C.textDim }}>Reading the DI step</strong> · Below ~1.5 dB the transition is generally inaudible as a
-        tonal shelf. Around 3 dB it is audible off-axis as a broad brightness or dullness that EQ cannot remove, because EQ moves
-        direct and reverberant energy together. These thresholds are working guidance drawn from the general finding that listeners
-        prefer smooth, monotonic DI — they are not a measured threshold, and I'd treat them as approximate.
-        <br />
-        <strong style={{ color: C.textDim }}>Effective vs nominal diameter</strong> · Enter the <em>radiating</em> diameter — cone
-        plus roughly half the surround — not the nominal size. A "6.5 inch" driver is usually 130–140 mm effective, not 165 mm.
-        Getting this wrong shifts the whole cone curve.
+      <div className="p-notes">
+        <p>
+          <b>What the curves are.</b> Cone: rigid circular piston in an infinite baffle,
+          2·J₁(ka·sinθ)/(ka·sinθ), −6 dB at ka·sinθ ≈ 2.215. Horn: the wider of (a) a rectangular aperture of the given mouth
+          dimension, −6 dB at sinθ = 0.6034·λ/D, and (b) the nominal wall-controlled angle. DI is Molloy's equation from the two
+          −6 dB full angles: DI = 10·log₁₀(180 / arcsin(sin(α/2)·sin(β/2))), which returns 3.01 dB for a hemisphere.
+        </p>
+        <p>
+          <b>What to trust.</b> The <em>crossing point</em> of the two coverage curves and the
+          <em> size of the DI gap</em> at your chosen Fx are robust. Absolute coverage angles are not — see the limits below.
+        </p>
+        <p>
+          <b>Stated assumptions and their direction of error.</b>{" "}
+          Real cones flex near the top of their range and typically measure <em>wider</em> than piston theory, often by 10–20° in the
+          octave below breakup — so the blue curve is a conservative (too narrow) estimate, and the true matched crossover usually
+          sits a little <em>higher</em> than shown. Real CD horns over-widen slightly just below pattern control and narrow again in the
+          top octave; neither is modelled. Baffle step is ignored, so the far-left of the cone curve is not physical. Mouth is assumed
+          rectangular and baffled. Nothing here models how the two sources sum through crossover — the real system crossfades between
+          the curves over roughly an octave rather than switching at a line.
+        </p>
+        <p>
+          <b>Reading the DI step.</b> Below ~1.5 dB the transition is generally inaudible as a
+          tonal shelf. Around 3 dB it is audible off-axis as a broad brightness or dullness that EQ cannot remove, because EQ moves
+          direct and reverberant energy together. These thresholds are working guidance drawn from the general finding that listeners
+          prefer smooth, monotonic DI — they are not a measured threshold, and I'd treat them as approximate.
+        </p>
+        <p>
+          <b>Effective vs nominal diameter.</b> Enter the <em>radiating</em> diameter — cone
+          plus roughly half the surround — not the nominal size. A "6.5 inch" driver is usually 130–140 mm effective, not 165 mm.
+          Getting this wrong shifts the whole cone curve.
+        </p>
       </div>
     </div>
   );

@@ -104,7 +104,7 @@ import { C } from "./palette.js";
 const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 const sLabel = {
   fontSize: 11, color: C.textDim, fontFamily: C.sans,
-  marginBottom: 3, display: "block", letterSpacing: "0.03em",
+  marginBottom: 3, display: "block",
 };
 
 const fmt = (v, dec = 1) => {
@@ -737,10 +737,10 @@ export default function ApertureWavefield() {
   const metrics = [
     { label: "Wavelength λ", value: `${fmt(lambda_mm, 1)} mm`, sub: `c = ${fmt(c, 1)} m/s at ${temp}°C` },
     { label: "Mouth half-angle α", value: alpha > 0 ? `${fmt(alpha, 1)}°` : "flat", sub: alpha > 0 ? `geometric coverage ${fmt(2 * alpha, 0)}°` : "no curvature", color: C.violet },
-    { label: "Wavefront radius R", value: alpha > 0 ? `${fmt(mouthR, 0)} mm` : "∞", sub: `sag ${fmt(sag, 1)} mm · (w/2)/sinα`, color: C.violet },
+    { label: "Wavefront radius R", value: alpha > 0 ? `${fmt(mouthR, 0)} mm` : "∞", sub: `sag ${fmt(sag, 1)} mm, (w/2)/sinα`, color: C.violet },
     { label: "Fresnel number N_F", value: fmt(fresnel, 2), sub: fresnel >= 1 ? "✓ geometric — CD holds" : "diffraction — beamwidth widening", color: fresnel >= 1 ? C.green : C.amber },
     { label: "CD lower limit", value: alpha > 0 ? `${fmt(fCD, 0)} Hz` : "—", sub: "f = 2c/(w·sinα), N_F = 1", color: C.cyan },
-    { label: "Measured beamwidth", value: `${fmt(polar.bwFar, 0)}°`, sub: `−6 dB, far field · at r: ${fmt(polar.bwNear, 0)}°`, color: C.amber },
+    { label: "Measured beamwidth", value: `${fmt(polar.bwFar, 0)}°`, sub: `−6 dB, far field; at r: ${fmt(polar.bwNear, 0)}°`, color: C.amber },
     { label: "Diffraction estimate", value: `${fmt(2 * diffHalf, 0)}°`, sub: "2·asin(0.6λ/w), flat-mouth", color: C.blue },
     { label: "Single cell −6 dB", value: `${fmt(polar.bwCell, 0)}°`, sub: "one mouth in isolation", color: C.violet },
     { label: "Aperture D", value: `${fmt(D_mm, 0)} mm`, sub: `(N−1)d + w` },
@@ -752,12 +752,11 @@ export default function ApertureWavefield() {
   return (
     <div style={{ color: C.ink, fontFamily: C.sans }}>
       <div style={{ marginBottom: 14 }}>
-        <h1>
-          Aperture wavefield <span style={{ fontWeight: 400, fontSize: 16, fontFamily: C.mono, color: C.inkMuted }}>v2 · curved mouths</span>
-        </h1>
-        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6 }}>
-          Mouth curvature by geometry, not imposed phase · N_F = (w/2)·sinα/λ is the constant-directivity switch
-        </div>
+        <h1>Aperture wavefield</h1>
+        <p className="p-lede" style={{ marginTop: 6 }}>
+          Version 2, with curved mouths. Curvature comes from geometry, not imposed phase, and N_F = (w/2)·sinα/λ is the
+          constant-directivity switch.
+        </p>
       </div>
 
       <div className="p-sheet" style={{ ...card, paddingTop: 11, paddingBottom: 6 }}>
@@ -800,7 +799,7 @@ export default function ApertureWavefield() {
 
       {/* ARRAY */}
       <div className="p-sheet" style={card}>
-        <div style={secTitle}>Array geometry {N < 2 && <span style={{ color: C.textMuted, textTransform: "none", letterSpacing: 0 }}>· single aperture, array terms inactive</span>}</div>
+        <div style={secTitle}>Array geometry {N < 2 && <span style={{ color: C.textMuted, fontWeight: 400 }}>(single aperture, array terms inactive)</span>}</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "0 12px" }}>
           <NumInput label="Cells N" value={N} onChange={setN} min={1} max={40} step={1} accent={C.amber} />
           <NumInput label="Pitch d" value={pitch} onChange={setPitch} unit="mm" min={2} max={800} step={1} accent={C.amber} />
@@ -809,12 +808,12 @@ export default function ApertureWavefield() {
         </div>
         {N > 1 && (
           <div style={{ borderTop: `1px solid ${C.border}`, paddingTop: 9, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }}>
-            <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Snap w to:</span>
+            <span style={{ fontSize: 10, color: C.textMuted }}>Snap w to:</span>
             <button onClick={() => setWidth(pitch)} className="p-chip" aria-pressed={Math.abs(fill - 1) < 0.005} style={btn()}>gapless</button>
             <button onClick={() => setWidth(Math.round(pitch * 0.95))} className="p-chip" style={btn()}>0.95 d</button>
             <button onClick={() => setWidth(Math.round(pitch * 0.8))} className="p-chip" style={btn()}>0.80 d</button>
-            <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono, marginLeft: 6 }}>
-              arc radius {fan > 0 ? `${fmt(fanR, 0)} mm · Δφ ${fmt(dphi * DEG, 2)}°` : "straight"}
+            <span style={{ fontSize: 10, color: C.textMuted, marginLeft: 6 }}>
+              arc radius {fan > 0 ? `${fmt(fanR, 0)} mm, Δφ ${fmt(dphi * DEG, 2)}°` : "straight"}
             </span>
           </div>
         )}
@@ -836,7 +835,7 @@ export default function ApertureWavefield() {
           )}
           {mapMode === "instant" && moving && (
             <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Shown at</span>
+              <span style={{ fontSize: 10, color: C.textMuted }}>Shown at</span>
               {SHOW_SPEEDS.map((v) => (
                 <button key={v} onClick={() => setVShow(v)} className="p-chip" aria-pressed={vShow === v} style={btn()}>{v} m/s</button>
               ))}
@@ -847,11 +846,11 @@ export default function ApertureWavefield() {
             <span style={{ color: C.textDim }}>Geometry overlays</span>
           </label>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Gain</span>
+            <span style={{ fontSize: 10, color: C.textMuted }}>Gain</span>
             <div className="p-slider" style={{ width: 90, "--v": `${((gain) - (0.2)) / ((6) - (0.2)) * 100}%` }}><div className="p-slot"><div className="p-fill" /></div><input type="range" min={0.2} max={6} step={0.1} value={gain} onChange={(e) => setGain(parseFloat(e.target.value))} /></div>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Detail</span>
+            <span style={{ fontSize: 10, color: C.textMuted }}>Detail</span>
             {[220, 300, 400].map((g) => (
               <button key={g} onClick={() => setGridW(g)} className="p-chip" aria-pressed={gridW === g} style={btn()}>
                 {g === 220 ? "fast" : g === 300 ? "med" : "fine"}
@@ -916,21 +915,21 @@ export default function ApertureWavefield() {
         </div>
 
         {mapMode === "instant" && (
-          <div style={{ marginTop: 6, fontSize: 10, fontFamily: C.mono, color: C.textMuted, textAlign: "center" }}>
+          <div style={{ marginTop: 6, fontSize: 10, color: C.textMuted, textAlign: "center" }}>
             {animate && reduceMotion && (
-              <>frozen — the system asks for reduced motion · </>
+              <>Frozen: the system asks for reduced motion. </>
             )}
             {moving && (
               <>
-                {fmt(anim.slowMo, 0)}:1 slow motion · crests cross the {fmt(Lx, 1)} m field in {fmt(anim.cross, 1)} s
-                {" · "}{fmt(anim.framesPerCycle, 0)} frames per cycle
+                {fmt(anim.slowMo, 0)}:1 slow motion; crests cross the {fmt(Lx, 1)} m field in {fmt(anim.cross, 1)} s
+                {", "}{fmt(anim.framesPerCycle, 0)} frames per cycle
                 {anim.capped && (
                   <span style={{ color: C.red }}>
                     {" "}— clock capped at the 4-frame floor, so the film runs at {fmt(anim.vEff, 2)} m/s,
                     not {vShow} (assumes {FPS_NOMINAL} Hz refresh)
                   </span>
                 )}
-                {" · "}
+                {", "}
               </>
             )}
             {fmt(anim.pxPerLambda, 1)} px per λ
@@ -959,23 +958,23 @@ export default function ApertureWavefield() {
             <span style={{ color: C.textDim }}>Compute map</span>
           </label>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Reference</span>
+            <span style={{ fontSize: 10, color: C.textMuted }}>Reference</span>
             <button onClick={() => setMapNorm("axis")} className="p-chip" aria-pressed={mapNorm === "axis"} style={btn()}>on-axis</button>
             <button onClick={() => setMapNorm("peak")} className="p-chip" aria-pressed={mapNorm === "peak"} style={btn()}>peak</button>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Span</span>
+            <span style={{ fontSize: 10, color: C.textMuted }}>Span</span>
             {[18, 30, 42].map((v) => (
               <button key={v} onClick={() => setMapSpan(v)} className="p-chip" aria-pressed={mapSpan === v} style={btn()}>{v} dB</button>
             ))}
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>Resolution</span>
+            <span style={{ fontSize: 10, color: C.textMuted }}>Resolution</span>
             {Object.entries(MAP_RES).map(([r, [nf, na]]) => (
               <button key={r} onClick={() => setMapRes(r)} className="p-chip" aria-pressed={mapRes === r} style={btn()}>{nf}×{na}</button>
             ))}
           </div>
-          <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>far field · direct sum per band</span>
+          <span style={{ fontSize: 10, color: C.textMuted }}>Far field, direct sum per band</span>
         </div>
 
         {pmap ? (
@@ -1119,7 +1118,7 @@ export default function ApertureWavefield() {
             <input type="checkbox" checked={showSweep} onChange={(e) => setShowSweep(e.target.checked)} style={{ accentColor: C.amber }} />
             <span style={{ color: C.textDim }}>Compute sweep</span>
           </label>
-          <span style={{ fontSize: 10, color: C.textMuted, fontFamily: C.mono }}>far field · −6 dB · 200 Hz – 20 kHz</span>
+          <span style={{ fontSize: 10, color: C.textMuted }}>Far field, −6 dB, 200 Hz to 20 kHz</span>
         </div>
         {sweep ? (
           <svg viewBox={`0 0 ${SW} ${SH}`} width="100%" style={{ display: "block" }}>
@@ -1268,71 +1267,81 @@ export default function ApertureWavefield() {
       </div>
 
       {/* NOTES */}
-      <div style={{ fontSize: 10, color: C.textMuted, lineHeight: 1.6, padding: "0 4px", fontFamily: C.sans }}>
-        <strong style={{ color: C.textDim }}>How curvature is modelled</strong> · Sub-sources sit on an arc of radius
-        R = (w/2)/sinα whose chord endpoints land at ±w/2, each with its normal pointing radially from the virtual apex.
-        The spherical wavefront is therefore produced by where the sources <em>are</em>, not by an added phase term —
-        the same code path handles flat and curved mouths, and α = 0 reproduces every v1 result exactly.
-        <br />
-        <strong style={{ color: C.textDim }}>The wavefront view is a film, at a stated frame rate</strong> · One
-        slow-motion factor is used at every frequency, so a crest crosses the field at the same metres per second
-        whether you are at 200 Hz or 20 kHz, and only the spacing between crests changes. That is what a
-        non-dispersive medium looks like, and it is what the field sum already assumes. Until 2026-09 this ran at a
-        fixed phase step per animation frame, which held the CYCLE constant instead and made the apparent speed
-        ∝ 1/f — a 100:1 spread across the audio band, plus a doubling on a 120 Hz display. If you want to compare two
-        frequencies, this is the difference between a fair comparison and an artefact.
-        <br />
-        <strong style={{ color: C.textDim }}>Two sampling limits, both printed under the field</strong> · In time, the
-        clock will not go below four animation frames per wave cycle; if that floor binds, the readout reports the
-        speed the film actually achieved rather than the one requested. In space, the grid resolves (c/f)·gridW/Lx
-        pixels per wavelength — 8.7 at 4 kHz on the defaults, 1.75 at 20 kHz. Below about 2 px/λ you are looking at
-        moiré between the wave and the pixel grid, not at wavefronts; raise Detail or narrow the field width. No
-        amount of animation fixes that one, which is why it is printed rather than hidden.
-        <br />
-        <strong style={{ color: C.textDim }}>What the polar map shows</strong> · Level over frequency
-        × angle, far field, one direct summation per band — the polar plot below is one vertical slice
-        of it and the beamwidth chart is a contour of it. Read the −6 dB isobar against the violet ±α
-        lines: below N_F = 1 it opens out with the diffraction limit, above it, it lies along ±α, and
-        that is the whole constant-directivity claim in one picture rather than in one number.
-        <br />
-        <strong style={{ color: C.textDim }}>Which reference, and why it is not cosmetic</strong> ·
-        Each band is normalised to itself, either to its on-axis level (the measurement convention,
-        and the default) or to its loudest direction (what the beamwidth chart uses). They are the
-        same thing only when on-axis IS the loudest direction, and on a curved mouth it frequently is
-        not: measured on the 90° CD default, on-axis runs up to 4.6 dB down on 35 of 96 bands, and the
-        −6 dB widths the two references report differ by up to 31.7° at 5.4 kHz. The on-axis reference
-        is the one that recovers the geometry — above 2·f_CD its half-edge sits at 29.6 / 44.6 / 59.7°
-        for α = 30 / 45 / 60°, against 27.6 / 41.7 / 56.4° peak-referenced, which is a systematic
-        2.4–3.7° narrow because normalising to an off-axis lobe pulls the −6 dB point inward. So the
-        beamwidth chart mildly under-reads the CD lock, and that is a property of the −6 dB-from-peak
-        convention rather than of this horn. The colour scale is clamped at its reference and so cannot
-        show a lobe louder than the axis at all; the excess is printed under the map instead of being
-        hidden by the clamp.
-        <br />
-        <strong style={{ color: C.textDim }}>What the map cannot show</strong> · It is far field only.
-        The listening radius is the polar plot's variable, deliberately, because that is where the
-        near-field collapse is visible as a change of shape rather than as a shifted contour. The
-        isobar interpolates between angle samples and lands within 0.13° of the flat-piston closed
-        form asin(0.6034 λ/w) wherever sinθ &lt; 0.9, degrading to 0.7° as the edge approaches ±90°
-        where dθ/dlevel diverges — so read an edge near the top or bottom of the map as approximate.
-        The grating loci drawn in red are the analytic sinθ = nλ/d laid over the direct sum, and they
-        land on the map's own lobe peaks within 1.7°: an overlay agreeing with the thing it is drawn
-        over, not a curve fitted to it.
-        <br />
-        <strong style={{ color: C.textDim }}>What the sweep shows</strong> · Below N_F = 1 the quadratic phase is too
-        small to matter across the aperture and beamwidth tracks the flat-mouth diffraction line (blue). Above it,
-        beamwidth locks to the geometric 2α (violet). The dip just below N_F = 1 is real Fresnel behaviour, and it is
-        the midband narrowing that CD horns are known for — it emerges from the model rather than being put in.
-        <br />
-        <strong style={{ color: C.textDim }}>2D, not 3D</strong> · Line sources spread as 1/√r; a flat mouth's element
-        factor is sinc(πw·sinθ/λ) with a −13.3 dB first sidelobe, versus −17.6 dB for a circular piston. Angles, onset
-        frequencies and fill-factor leakage transfer to 3D exactly. Absolute levels and null depths do not.
-        <br />
-        <strong style={{ color: C.textDim }}>Assumptions worth distrusting</strong> · Uniform amplitude across the mouth
-        and a perfectly spherical wavefront. Real horns taper in amplitude toward the mouth edges and carry higher-order
-        mode structure, both of which blunt the coverage edges and raise the off-axis floor. Nothing here models the
-        horn interior, wall reflections, mouth diffraction or mutual coupling — the horn appears only through the mouth
-        distribution it is assumed to produce. Intuition-building, not prediction: use ABEC/AKABAK for the latter.
+      <div className="p-notes">
+        <p>
+          <b>How curvature is modelled.</b> Sub-sources sit on an arc of radius
+          R = (w/2)/sinα whose chord endpoints land at ±w/2, each with its normal pointing radially from the virtual apex.
+          The spherical wavefront is therefore produced by where the sources <em>are</em>, not by an added phase term —
+          the same code path handles flat and curved mouths, and α = 0 reproduces every v1 result exactly.
+        </p>
+        <p>
+          <b>The wavefront view is a film, at a stated frame rate.</b> One
+          slow-motion factor is used at every frequency, so a crest crosses the field at the same metres per second
+          whether you are at 200 Hz or 20 kHz, and only the spacing between crests changes. That is what a
+          non-dispersive medium looks like, and it is what the field sum already assumes. Until 2026-09 this ran at a
+          fixed phase step per animation frame, which held the CYCLE constant instead and made the apparent speed
+          ∝ 1/f — a 100:1 spread across the audio band, plus a doubling on a 120 Hz display. If you want to compare two
+          frequencies, this is the difference between a fair comparison and an artefact.
+        </p>
+        <p>
+          <b>Two sampling limits, both printed under the field.</b> In time, the
+          clock will not go below four animation frames per wave cycle; if that floor binds, the readout reports the
+          speed the film actually achieved rather than the one requested. In space, the grid resolves (c/f)·gridW/Lx
+          pixels per wavelength — 8.7 at 4 kHz on the defaults, 1.75 at 20 kHz. Below about 2 px/λ you are looking at
+          moiré between the wave and the pixel grid, not at wavefronts; raise Detail or narrow the field width. No
+          amount of animation fixes that one, which is why it is printed rather than hidden.
+        </p>
+        <p>
+          <b>What the polar map shows.</b> Level over frequency
+          × angle, far field, one direct summation per band — the polar plot below is one vertical slice
+          of it and the beamwidth chart is a contour of it. Read the −6 dB isobar against the violet ±α
+          lines: below N_F = 1 it opens out with the diffraction limit, above it, it lies along ±α, and
+          that is the whole constant-directivity claim in one picture rather than in one number.
+        </p>
+        <p>
+          <b>Which reference, and why it is not cosmetic.</b>{" "}
+          Each band is normalised to itself, either to its on-axis level (the measurement convention,
+          and the default) or to its loudest direction (what the beamwidth chart uses). They are the
+          same thing only when on-axis IS the loudest direction, and on a curved mouth it frequently is
+          not: measured on the 90° CD default, on-axis runs up to 4.6 dB down on 35 of 96 bands, and the
+          −6 dB widths the two references report differ by up to 31.7° at 5.4 kHz. The on-axis reference
+          is the one that recovers the geometry — above 2·f_CD its half-edge sits at 29.6 / 44.6 / 59.7°
+          for α = 30 / 45 / 60°, against 27.6 / 41.7 / 56.4° peak-referenced, which is a systematic
+          2.4–3.7° narrow because normalising to an off-axis lobe pulls the −6 dB point inward. So the
+          beamwidth chart mildly under-reads the CD lock, and that is a property of the −6 dB-from-peak
+          convention rather than of this horn. The colour scale is clamped at its reference and so cannot
+          show a lobe louder than the axis at all; the excess is printed under the map instead of being
+          hidden by the clamp.
+        </p>
+        <p>
+          <b>What the map cannot show.</b> It is far field only.
+          The listening radius is the polar plot's variable, deliberately, because that is where the
+          near-field collapse is visible as a change of shape rather than as a shifted contour. The
+          isobar interpolates between angle samples and lands within 0.13° of the flat-piston closed
+          form asin(0.6034 λ/w) wherever sinθ &lt; 0.9, degrading to 0.7° as the edge approaches ±90°
+          where dθ/dlevel diverges — so read an edge near the top or bottom of the map as approximate.
+          The grating loci drawn in red are the analytic sinθ = nλ/d laid over the direct sum, and they
+          land on the map's own lobe peaks within 1.7°: an overlay agreeing with the thing it is drawn
+          over, not a curve fitted to it.
+        </p>
+        <p>
+          <b>What the sweep shows.</b> Below N_F = 1 the quadratic phase is too
+          small to matter across the aperture and beamwidth tracks the flat-mouth diffraction line (blue). Above it,
+          beamwidth locks to the geometric 2α (violet). The dip just below N_F = 1 is real Fresnel behaviour, and it is
+          the midband narrowing that CD horns are known for — it emerges from the model rather than being put in.
+        </p>
+        <p>
+          <b>2D, not 3D.</b> Line sources spread as 1/√r; a flat mouth's element
+          factor is sinc(πw·sinθ/λ) with a −13.3 dB first sidelobe, versus −17.6 dB for a circular piston. Angles, onset
+          frequencies and fill-factor leakage transfer to 3D exactly. Absolute levels and null depths do not.
+        </p>
+        <p>
+          <b>Assumptions worth distrusting.</b> Uniform amplitude across the mouth
+          and a perfectly spherical wavefront. Real horns taper in amplitude toward the mouth edges and carry higher-order
+          mode structure, both of which blunt the coverage edges and raise the off-axis floor. Nothing here models the
+          horn interior, wall reflections, mouth diffraction or mutual coupling — the horn appears only through the mouth
+          distribution it is assumed to produce. Intuition-building, not prediction: use ABEC/AKABAK for the latter.
+        </p>
       </div>
     </div>
   );
