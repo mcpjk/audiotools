@@ -91,7 +91,7 @@ const fmt = (v, dec = 1) => {
 const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 const sLabel = {
   fontSize: 11, color: C.textDim, fontFamily: C.sans,
-  marginBottom: 3, display: "block", letterSpacing: "0.03em",
+  marginBottom: 3, display: "block",
 };
 
 function NumInput({ label, value, onChange, unit, min, max, step: s = 1, accent }) {
@@ -443,7 +443,7 @@ export default function AnnularFLHCalculator() {
     return (
       <svg viewBox={`0 0 ${W} ${Hh}`} width="100%" style={{ display: "block" }}>
         {els}
-        <text x={pL} y={14} fill={C.textDim} fontSize={9} fontFamily={C.sans}>half-section · r →</text>
+        <text x={pL} y={14} fill={C.textDim} fontSize={9} fontFamily={C.sans}>half-section, r →</text>
       </svg>
     );
   };
@@ -484,12 +484,11 @@ export default function AnnularFLHCalculator() {
   return (
     <div style={{ color: C.ink, fontFamily: C.sans }}>
       <div style={{ marginBottom: 14 }}>
-        <h1>
-          Annular FLH <span style={{ fontWeight: 400, fontSize: 16, fontFamily: C.mono, color: C.inkMuted }}>wall-primitive v2</span>
-        </h1>
-        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6 }}>
-          Three ply walls as face-line functions r(z) · areas, drawing & derived lengths all sample the same faces
-        </div>
+        <h1>Annular FLH</h1>
+        <p className="p-lede" style={{ marginTop: 6 }}>
+          Version 2, built from wall primitives. Three ply walls are face-line functions r(z), and the areas, the drawing and
+          the derived lengths all sample the same faces.
+        </p>
       </div>
 
       {geom.warnings.length > 0 && (
@@ -506,7 +505,7 @@ export default function AnnularFLHCalculator() {
           <NumInput label="Temperature" value={temperature} onChange={setTemperature} unit="°C" min={-20} max={50} step={1} />
           <NumInput label="Wall thickness" value={wallThk} onChange={setWallThk} unit="mm" min={1} max={50} step={1} />
           <div style={{ marginBottom: 10 }}>
-            <label style={sLabel}>Hypex T <span style={{ color: C.amber, fontFamily: C.mono, fontSize: 10 }}>{tParam === 0 ? "cosh" : tParam === 1 ? "exp" : tParam}</span></label>
+            <label style={sLabel}>Hypex T <span style={{ color: C.amber, fontSize: 10, fontVariantNumeric: "tabular-nums" }}>{tParam === 0 ? "cosh" : tParam === 1 ? "exp" : tParam}</span></label>
             <div className="p-slider" style={{ width: "100%", "--v": `${((tParam) - (0)) / ((1.5) - (0)) * 100}%` }}><div className="p-slot"><div className="p-fill" /></div><input type="range" min={0} max={1.5} step={0.01} value={tParam} onChange={(e) => setTParam(parseFloat(e.target.value))} /></div>
           </div>
           <NumInput label="Resolution" value={resolution} onChange={setResolution} unit="pts/seg" min={20} max={300} step={10} />
@@ -515,18 +514,18 @@ export default function AnnularFLHCalculator() {
 
       {/* GEOMETRY */}
       <div className="p-sheet" style={card}>
-        <div style={secTitle}>Geometry · nine inputs in path order (numbers match section view)</div>
+        <div style={secTitle}>Geometry: nine inputs in path order, numbered as in the section view</div>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(5, 1fr)", gap: "0 12px" }}>
-          <NumInput label="1 · Throat radius" value={throatR} onChange={setThroatR} unit="mm" min={5} max={1000} step={1} accent={C.green} />
-          <NumInput label="2 · Leg 1 end radius" value={s2R} onChange={setS2R} unit="mm" min={5} max={1500} step={1} accent={C.green} />
+          <NumInput label="1. Throat radius" value={throatR} onChange={setThroatR} unit="mm" min={5} max={1000} step={1} accent={C.green} />
+          <NumInput label="2. Leg 1 end radius" value={s2R} onChange={setS2R} unit="mm" min={5} max={1500} step={1} accent={C.green} />
           <NumInput label="Leg 1 length (purple)" value={leg1Len} onChange={setLeg1Len} unit="mm" min={20} max={3000} step={5} accent={C.violet} />
-          <NumInput label="3 · Fold 1 gap (A tip↕floor)" value={gFold1} onChange={setGFold1} unit="mm" min={5} max={500} step={1} accent={C.green} />
-          <NumInput label="4 · Leg 3 width @ fold 1" value={w4} onChange={setW4} unit="mm" min={5} max={500} step={1} accent={C.green} />
-          <NumInput label="5 · Leg 3 width @ fold 2" value={w5} onChange={setW5} unit="mm" min={5} max={500} step={1} accent={C.green} />
-          <NumInput label="6 · Fold 2 gap (B tip↕top)" value={gFold2} onChange={setGFold2} unit="mm" min={5} max={500} step={1} accent={C.green} />
-          <NumInput label="7 · Leg 5 width @ fold 2" value={w7} onChange={setW7} unit="mm" min={5} max={500} step={1} accent={C.green} />
-          <NumInput label="8 · B wall → outer tip" value={w8} onChange={setW8} unit="mm" min={5} max={500} step={1} accent={C.green} />
-          <NumInput label="9 · Exit slot (O tip↕floor)" value={gFold3} onChange={setGFold3} unit="mm" min={5} max={500} step={1} accent={C.green} />
+          <NumInput label="3. Fold 1 gap (A tip↕floor)" value={gFold1} onChange={setGFold1} unit="mm" min={5} max={500} step={1} accent={C.green} />
+          <NumInput label="4. Leg 3 width @ fold 1" value={w4} onChange={setW4} unit="mm" min={5} max={500} step={1} accent={C.green} />
+          <NumInput label="5. Leg 3 width @ fold 2" value={w5} onChange={setW5} unit="mm" min={5} max={500} step={1} accent={C.green} />
+          <NumInput label="6. Fold 2 gap (B tip↕top)" value={gFold2} onChange={setGFold2} unit="mm" min={5} max={500} step={1} accent={C.green} />
+          <NumInput label="7. Leg 5 width @ fold 2" value={w7} onChange={setW7} unit="mm" min={5} max={500} step={1} accent={C.green} />
+          <NumInput label="8. B wall → outer tip" value={w8} onChange={setW8} unit="mm" min={5} max={500} step={1} accent={C.green} />
+          <NumInput label="9. Exit slot (O tip↕floor)" value={gFold3} onChange={setGFold3} unit="mm" min={5} max={500} step={1} accent={C.green} />
         </div>
         <div style={{ borderTop: `1px solid ${C.border}`, paddingTop: 10, marginTop: 4, display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
           <label style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer", fontSize: 12 }}>
@@ -543,7 +542,7 @@ export default function AnnularFLHCalculator() {
 
       {/* SECTION VIEW */}
       <div className="p-sheet" style={card}>
-        <div style={secTitle}>Cross-section (r–z half) · green numbers = inputs</div>
+        <div style={secTitle}>Cross-section (r–z half). Green numbers are the inputs</div>
         {renderSection()}
         <div style={{ display: "flex", gap: 14, justifyContent: "center", marginTop: 4, flexWrap: "wrap" }}>
           <span style={{ fontSize: 10, color: C.red }}>━ Axis</span>
@@ -551,7 +550,7 @@ export default function AnnularFLHCalculator() {
           <span style={{ fontSize: 10, color: C.white }}>━ Ground</span>
           <span style={{ fontSize: 10, color: C.amber }}>▮ Walls (t = {wallThk} mm)</span>
           <span style={{ fontSize: 10, color: C.violet }}>╌ Leg 1 centerline</span>
-          <span style={{ fontSize: 10, color: C.green }}>━ Inputs 1–9 · → flow</span>
+          <span style={{ fontSize: 10, color: C.green }}>━ Inputs 1–9, → flow</span>
           <span style={{ fontSize: 10, color: C.cyan }}>▮ Exit slot</span>
         </div>
       </div>
@@ -656,14 +655,14 @@ export default function AnnularFLHCalculator() {
             <tbody>
               {(() => {
                 const rows = [
-                  ["1 · Leg 1 ↓ (filled)", sqA(g.A_in(g.H)), sqA(g.A_in(g.zA)), null, leg1Len, C.amber],
-                  ["2 · Fold 1 ↻", sqA(g.A_in(g.zA)), annA(g.A_out(g.zA), g.B_in(g.zA)), perA(g.A_in(g.zA) + g.t / 2, gFold1), (Math.PI / 2) * gFold1 + Math.abs(g.c3bot - g.c1bot) / 2, C.violet],
-                  ["3 · Leg 3 ↑", annA(g.A_out(g.zA), g.B_in(g.zA)), annA(g.A_out(g.zB), g.B_in(g.zB)), null, g.leg3Slant, C.amber],
-                  ["4 · Fold 2 ↻", annA(g.A_out(g.zB), g.B_in(g.zB)), annA(g.B_out(g.zB), g.O_in(g.zB)), perA(g.B_in(g.zB) + g.t / 2, gFold2), (Math.PI / 2) * gFold2 + Math.abs(g.c5top - g.c3top) / 2, C.violet],
-                  ["5 · Leg 5 ↓", annA(g.B_out(g.zB), g.O_in(g.zB)), annA(g.B_out(g.zO), g.O_in(g.zO)), null, g.leg5Slant, C.amber],
-                  ["6 · Fold 3 ↻ + slot", annA(g.B_out(g.zO), g.O_in(g.zO)), perA(g.O_out(g.zO), gFold3), perA(g.O_in(g.zO) + g.t / 2, gFold3), (Math.PI / 2) * gFold3 + g.t, C.violet],
+                  ["1. Leg 1 ↓ (filled)", sqA(g.A_in(g.H)), sqA(g.A_in(g.zA)), null, leg1Len, C.amber],
+                  ["2. Fold 1 ↻", sqA(g.A_in(g.zA)), annA(g.A_out(g.zA), g.B_in(g.zA)), perA(g.A_in(g.zA) + g.t / 2, gFold1), (Math.PI / 2) * gFold1 + Math.abs(g.c3bot - g.c1bot) / 2, C.violet],
+                  ["3. Leg 3 ↑", annA(g.A_out(g.zA), g.B_in(g.zA)), annA(g.A_out(g.zB), g.B_in(g.zB)), null, g.leg3Slant, C.amber],
+                  ["4. Fold 2 ↻", annA(g.A_out(g.zB), g.B_in(g.zB)), annA(g.B_out(g.zB), g.O_in(g.zB)), perA(g.B_in(g.zB) + g.t / 2, gFold2), (Math.PI / 2) * gFold2 + Math.abs(g.c5top - g.c3top) / 2, C.violet],
+                  ["5. Leg 5 ↓", annA(g.B_out(g.zB), g.O_in(g.zB)), annA(g.B_out(g.zO), g.O_in(g.zO)), null, g.leg5Slant, C.amber],
+                  ["6. Fold 3 ↻ + slot", annA(g.B_out(g.zO), g.O_in(g.zO)), perA(g.O_out(g.zO), gFold3), perA(g.O_in(g.zO) + g.t / 2, gFold3), (Math.PI / 2) * gFold3 + g.t, C.violet],
                 ];
-                if (showExt) rows.push(["7 · Extension ⇢ (spec.)", perA(g.mouthR, gFold3), perA(g.mouthR + extLen, gFold3 + extLen), null, extLen, C.textMuted]);
+                if (showExt) rows.push(["7. Extension ⇢ (spec.)", perA(g.mouthR, gFold3), perA(g.mouthR + extLen, gFold3 + extLen), null, extLen, C.textMuted]);
                 return rows.map((r, i) => (
                   <tr key={i} style={{ background: i % 2 ? C.bg + "60" : "transparent" }}>
                     <td style={{ textAlign: "left", padding: "4px 12px", color: r[5] }}>{r[0]}</td>
@@ -680,16 +679,22 @@ export default function AnnularFLHCalculator() {
       </div>
 
       {/* NOTES */}
-      <div style={{ fontSize: 10, color: C.textMuted, lineHeight: 1.6, padding: "0 4px", fontFamily: C.sans }}>
-        <strong style={{ color: C.textDim }}>Model</strong> · Three ply walls (divider A hangs from top, tip gFold1 off floor · divider B stands on floor, tip gFold2 below top · outer wall hangs from top, tip gFold3 off floor). Faces are straight lines r(z) anchored exactly at the input stations; widths 4/5/7/8 are horizontal air gaps at their true heights. Throat = filled square in line with blue; the path becomes annular after fold 1. Physical mouth = exit slot at the outer wall's outer face (no fabricated radial run).
-        <br />
-        <strong style={{ color: C.textDim }}>Square-build convention</strong> · This section is the mid-edge radial plane; every r is the half-side to the flat face. Area laws are exact for concentric square rings under this convention at every height, leaning walls included. Square perimeter = 8r (vs 2πr round): radial sections expand ~27% faster than a circular equivalent. Leaning rings remain buildable from flat ply: each face is a planar trapezoid, corner joints are straight lines with constant mitre.
-        <br />
-        <strong style={{ color: C.textDim }}>Simplifications (stated margins)</strong> · Wall faces offset horizontally by t: error vs true perpendicular ply thickness ≈ t·(1/cosθ−1) ≈ 0.5 mm at the steepest ~13° lean here; revisit above ~20°. Areas are horizontal cuts; flow-normal area = horizontal × cos(centerline lean): 0.4% (leg 1), 0.9% (leg 3), 1.3% (leg 5) at defaults. Corners: radial-flow paths toward a corner are √2× the flat path — the lumped model measures at the flats (standard, but real corner-region behaviour is not captured). Fold path length = (π/2)·g + ½·traverse (convention, not fillet-exact). Honest fold area = perimeter at the wall-tip centerline × clearance. Mouth adequacy uses an equivalent round diameter √(A/π) against the circular c/(πf_c) criterion — fine for relative comparison, soft as an absolute pass/fail for a square mouth.
-        <br />
-        <strong style={{ color: C.textDim }}>Speculative</strong> · Extension: A(x) = 4·(2·(r_mouth+x))·(gFold3+x) — wavefront assumed to expand outward and upward past the wall face. Placeholder only; the two-stage boundary transition belongs in Hornresp. Deviation metric excludes the extension.
-        <br />
-        <strong style={{ color: C.textDim }}>Reading the plot</strong> · A fold's honest level sitting below its neighbours = a real constriction at that turn (fix by increasing that fold's clearance). Steps between segments in honest mode are real reflection sites; smoothed mode shows the intended continuous design.
+      <div className="p-notes">
+        <p>
+          <b>Model.</b> Three ply walls (divider A hangs from top, tip gFold1 off floor; divider B stands on floor, tip gFold2 below top; outer wall hangs from top, tip gFold3 off floor). Faces are straight lines r(z) anchored exactly at the input stations; widths 4/5/7/8 are horizontal air gaps at their true heights. Throat = filled square in line with blue; the path becomes annular after fold 1. Physical mouth = exit slot at the outer wall's outer face (no fabricated radial run).
+        </p>
+        <p>
+          <b>Square-build convention.</b> This section is the mid-edge radial plane; every r is the half-side to the flat face. Area laws are exact for concentric square rings under this convention at every height, leaning walls included. Square perimeter = 8r (vs 2πr round): radial sections expand ~27% faster than a circular equivalent. Leaning rings remain buildable from flat ply: each face is a planar trapezoid, corner joints are straight lines with constant mitre.
+        </p>
+        <p>
+          <b>Simplifications (stated margins).</b> Wall faces offset horizontally by t: error vs true perpendicular ply thickness ≈ t·(1/cosθ−1) ≈ 0.5 mm at the steepest ~13° lean here; revisit above ~20°. Areas are horizontal cuts; flow-normal area = horizontal × cos(centerline lean): 0.4% (leg 1), 0.9% (leg 3), 1.3% (leg 5) at defaults. Corners: radial-flow paths toward a corner are √2× the flat path — the lumped model measures at the flats (standard, but real corner-region behaviour is not captured). Fold path length = (π/2)·g + ½·traverse (convention, not fillet-exact). Honest fold area = perimeter at the wall-tip centerline × clearance. Mouth adequacy uses an equivalent round diameter √(A/π) against the circular c/(πf_c) criterion — fine for relative comparison, soft as an absolute pass/fail for a square mouth.
+        </p>
+        <p>
+          <b>Speculative.</b> Extension: A(x) = 4·(2·(r_mouth+x))·(gFold3+x) — wavefront assumed to expand outward and upward past the wall face. Placeholder only; the two-stage boundary transition belongs in Hornresp. Deviation metric excludes the extension.
+        </p>
+        <p>
+          <b>Reading the plot.</b> A fold's honest level sitting below its neighbours = a real constriction at that turn (fix by increasing that fold's clearance). Steps between segments in honest mode are real reflection sites; smoothed mode shows the intended continuous design.
+        </p>
       </div>
     </div>
   );

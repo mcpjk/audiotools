@@ -49,7 +49,7 @@ canvas{display:block; width:100%; touch-action:pan-y}
 #cGd{height:230px; cursor:ew-resize}
 #cPh{height:230px}
 #cWave{height:290px}
-.cap{font:400 13px/1.5 var(--p-serif); color:var(--p-ink-dim); margin:0; max-width:95ch}
+.cap{font:400 13px/1.55 var(--p-serif); color:var(--p-ink-dim); margin:0; max-width:75ch}
 .cap code, .notes code{font-family:var(--f-mono); font-size:12px; color:var(--ink); background:var(--chip); padding:1px 5px; border-radius:4px; white-space:nowrap}
 
 /* Readout */

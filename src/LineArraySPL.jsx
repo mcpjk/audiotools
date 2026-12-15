@@ -76,16 +76,16 @@ const fmtHz = (v) => (v >= 1000 ? `${(v / 1000).toFixed(v >= 10000 ? 0 : 1)}k` :
 // Presets: sensitivity is 112.1 + 10·log10(η₀) from each datasheet's Eta Zero,
 // not the headline figure. 3FE25: η₀ 0.28 / 0.22 / 0.17 % for 4 / 8 / 16 Ω.
 const PRESETS = {
-  "3fe25-8": { name: "FaitalPRO 3FE25 · 8 Ω", sens: 85.5, P: 20, Sd: 33, Xmax: 1.83, dia: 65, frame: 81, Fs: 110 },
-  "3fe25-4": { name: "FaitalPRO 3FE25 · 4 Ω", sens: 86.6, P: 20, Sd: 33, Xmax: 1.73, dia: 65, frame: 81, Fs: 110 },
-  "3fe25-16": { name: "FaitalPRO 3FE25 · 16 Ω", sens: 84.4, P: 20, Sd: 33, Xmax: 1.83, dia: 65, frame: 81, Fs: 110 },
+  "3fe25-8": { name: "FaitalPRO 3FE25, 8 Ω", sens: 85.5, P: 20, Sd: 33, Xmax: 1.83, dia: 65, frame: 81, Fs: 110 },
+  "3fe25-4": { name: "FaitalPRO 3FE25, 4 Ω", sens: 86.6, P: 20, Sd: 33, Xmax: 1.73, dia: 65, frame: 81, Fs: 110 },
+  "3fe25-16": { name: "FaitalPRO 3FE25, 16 Ω", sens: 84.4, P: 20, Sd: 33, Xmax: 1.83, dia: 65, frame: 81, Fs: 110 },
   custom: { name: "Custom" },
 };
 
 const sInput = { fontSize: 13, padding: "6px 8px" }; // look: .p-well in /_site/paper.css
 const sLabel = {
   fontSize: 11, color: C.inkDim, fontFamily: C.sans,
-  marginBottom: 3, display: "block", letterSpacing: "0.03em",
+  marginBottom: 3, display: "block",
 };
 
 function NumInput({ label, value, onChange, unit, min, max, step = 1, accent }) {
@@ -148,15 +148,15 @@ function Plot({ series, marks = [], xLog, xMin, xMax, yMin, yMax, yStep = 10, xT
       {marks.filter((m) => m.x >= xMin && m.x <= xMax).map((m, i) => (
         <g key={"m" + i}>
           <line x1={lx(m.x)} x2={lx(m.x)} y1={padT} y2={baseY} stroke={m.color} strokeWidth={1} strokeDasharray="4 3" />
-          <text x={lx(m.x) + 4} y={padT + 10 + 12 * i} fontSize={10} fill={m.color} fontFamily={C.mono}>{m.label}</text>
+          <text x={lx(m.x) + 4} y={padT + 10 + 12 * i} fontSize={10} fill={m.color} fontFamily={C.sans}>{m.label}</text>
         </g>
       ))}
       {series.map((s, i) => (
         <path key={i} fill="none" stroke={s.color} strokeWidth={s.width || 1.6} strokeDasharray={s.dash}
           d={s.pts.map(([x, y], j) => `${j ? "L" : "M"}${lx(x).toFixed(1)},${ly(y).toFixed(1)}`).join(" ")} />
       ))}
-      <text x={W - padR} y={H - 2} fontSize={10} fill={C.inkDim} textAnchor="end" fontFamily={C.mono}>{xLabel}</text>
-      <text x={12} y={padT + 4} fontSize={10} fill={C.inkDim} fontFamily={C.mono}
+      <text x={W - padR} y={H - 2} fontSize={10} fill={C.inkDim} textAnchor="end" fontFamily={C.sans}>{xLabel}</text>
+      <text x={12} y={padT + 4} fontSize={10} fill={C.inkDim} fontFamily={C.sans}
         transform={`rotate(-90 12 ${padT + 4})`} textAnchor="end">{yLabel}</text>
     </svg>
   );
@@ -164,7 +164,7 @@ function Plot({ series, marks = [], xLog, xMin, xMax, yMin, yMax, yStep = 10, xT
 
 function Legend({ items }) {
   return (
-    <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 10, fontFamily: C.mono, color: C.inkDim, marginTop: 6 }}>
+    <div style={{ display: "flex", gap: 14, flexWrap: "wrap", fontSize: 10, color: C.inkDim, marginTop: 6 }}>
       {items.map((it, i) => (
         <span key={i} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
           <svg width={18} height={6}><line x1={0} x2={18} y1={3} y2={3} stroke={it.color} strokeWidth={2} strokeDasharray={it.dash} /></svg>
@@ -287,13 +287,13 @@ export default function LineArraySPL() {
   // ── layout ──
   const card = { display: "block", padding: 14, marginBottom: 14 }; // look: .p-sheet in /_site/paper.css
   const secTitle = { fontSize: 14, fontWeight: 800, fontFamily: C.sans, color: C.ink, marginBottom: 10 };
-  const sub = { textTransform: "none", letterSpacing: 0, fontWeight: 400, color: C.inkMuted };
+  const sub = { fontWeight: 400, color: C.inkMuted };
   const grid = { display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(130px, 1fr))", gap: "0 12px" };
-  const note = { fontSize: 10, color: C.inkMuted, marginTop: 8, lineHeight: 1.5 };
+  const note = { fontSize: 10, color: C.inkMuted, marginTop: 8, lineHeight: 1.5, maxWidth: "80ch" };
   const fTicks = [100, 200, 500, 1000, 2000, 5000, 10000];
 
   const stats = [
-    { label: "Drivers", value: `${nDrivers}`, sub: `${N} per row × ${nRows} · ${pitchMm} mm pitch${nRows > 1 ? ` → ${fmt(pitchMm / nRows, 0)} mm effective` : ""}` },
+    { label: "Drivers", value: `${nDrivers}`, sub: `${N} per row × ${nRows}, ${pitchMm} mm pitch${nRows > 1 ? ` → ${fmt(pitchMm / nRows, 0)} mm effective` : ""}` },
     { label: "Grating limit c/d", value: `${fmtHz(fGrating)} Hz`, sub: "above this the row stops acting as one continuous source" },
     { label: "Excursion = thermal at", value: `${fmtHz(fExc)} Hz`, sub: "below this, cone travel sets the ceiling" },
     { label: "Rated power, whole line", value: `${fmt(nDrivers * P, 0)} W`, sub: bb ? `broadband draw ${fmt(nDrivers * bb.powerTotal, 0)} W continuous` : "" },
@@ -303,15 +303,14 @@ export default function LineArraySPL() {
   return (
     <div style={{ color: C.ink, fontFamily: C.sans }}>
       <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <h1>
-          Line array SPL</h1>
-        <div style={{ fontSize: 13, color: C.inkDim, marginTop: 6, marginBottom: 14 }}>
-          Maximum level from a wall-to-wall row of small drivers — the side walls mirror it into a longer line. Direct sound only; see the assumptions at the foot of the page.
-        </div>
+        <h1>Line array SPL</h1>
+        <p className="p-lede" style={{ marginTop: 6, marginBottom: 14 }}>
+          Maximum level from a wall-to-wall row of small drivers. The side walls mirror it into a longer line. Direct sound only; see the assumptions at the foot of the page.
+        </p>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "0 14px" }}>
           <div className="p-sheet" style={card}>
-            <div style={secTitle}>Room · line</div>
+            <div style={secTitle}>Room and line</div>
             <div style={grid}>
               <NumInput label="Room width (wall to wall)" value={Wroom} onChange={setWroom} unit="m" min={0.2} max={30} step={0.1} />
               <NumInput label="Driver pitch" value={pitchMm} onChange={setPitchMm} unit="mm" min={10} max={1000} />
@@ -331,13 +330,13 @@ export default function LineArraySPL() {
               <NumInput label="Effective diameter" value={dia} onChange={(v) => { setDia(v); setPreset("custom"); }} unit="mm" min={5} max={500} />
               <Select label="Lateral directivity" value={lateralDir} onChange={setLateralDir} options={[["on", "piston"], ["off", "omni"]]} />
             </div>
-            <div style={note}>Sensitivity: use 112.1 + 10·log10(η₀) from the datasheet, not the headline figure. For the 3FE25 · 8 Ω that is 85.5 dB against a headline of 91.</div>
+            <div style={note}>Sensitivity: use 112.1 + 10·log10(η₀) from the datasheet, not the headline figure. For the 3FE25, 8 Ω that is 85.5 dB against a headline of 91.</div>
           </div>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "0 14px" }}>
           <div className="p-sheet" style={card}>
-            <div style={secTitle}>System · programme</div>
+            <div style={secTitle}>System and programme</div>
             <div style={grid}>
               <NumInput label="Waveguide gain (assumed)" value={wg} onChange={setWg} unit="dB" min={0} max={20} step={0.5} />
               <NumInput label="… full from" value={fWg} onChange={setFWg} unit="Hz" min={100} max={10000} />
@@ -350,14 +349,14 @@ export default function LineArraySPL() {
             </div>
           </div>
           <div className="p-sheet" style={card}>
-            <div style={secTitle}>Listeners · along the room</div>
+            <div style={secTitle}>Listeners along the room</div>
             <div style={grid}>
               <NumInput label="Drop, line to ear" value={drop} onChange={setDrop} unit="m" min={0} max={20} step={0.1} />
               <NumInput label="A — distance" value={y1} onChange={setY1} unit="m" min={0.2} max={100} step={0.5} accent={posCols[0]} />
               <NumInput label="B — distance" value={y2} onChange={setY2} unit="m" min={0.2} max={100} step={0.5} accent={posCols[1]} />
               <NumInput label="C — distance" value={y3} onChange={setY3} unit="m" min={0.2} max={100} step={0.5} accent={posCols[2]} />
             </div>
-            <div style={note}>Distance is horizontal, along the room. The line-to-ear distance is √(distance² + drop²): {rs.map((r) => fmt(r, 1)).join(" · ")} m. Listeners are on the room's centre line.</div>
+            <div style={note}>Distance is horizontal, along the room. The line-to-ear distance is √(distance² + drop²): {rs.map((r) => fmt(r, 1)).join(", ")} m. Listeners are on the room's centre line.</div>
           </div>
         </div>
 
@@ -372,8 +371,8 @@ export default function LineArraySPL() {
         </div>
 
         <div className="p-sheet" style={card}>
-          <div style={secTitle}>Broadband maximum · pink{tilt ? ` ${tilt > 0 ? "+" : ""}${tilt} dB/oct` : ""}, {fmtHz(fLo)}–{fmtHz(fHi)} Hz
-            <span style={sub}> · unweighted, direct sound</span></div>
+          <div style={secTitle}>Broadband maximum, pink{tilt ? ` ${tilt > 0 ? "+" : ""}${tilt} dB/oct` : ""}, {fmtHz(fLo)}–{fmtHz(fHi)} Hz
+            <span style={sub}> (unweighted, direct sound)</span></div>
           {bb && (
             <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: C.mono, fontSize: 12 }}>
               <thead>
@@ -386,7 +385,7 @@ export default function LineArraySPL() {
               <tbody>
                 {bb.at.map((L, k) => (
                   <tr key={k} style={{ textAlign: "right" }}>
-                    <td style={{ padding: "3px 8px", color: posCols[k] }}>{"ABC"[k]}{String(k) === refIdx ? " · EQ ref" : ""}</td>
+                    <td style={{ padding: "3px 8px", color: posCols[k] }}>{"ABC"[k]}{String(k) === refIdx ? " (EQ ref)" : ""}</td>
                     <td style={{ padding: "3px 8px" }}>{fmt(ys[k], 1)}</td>
                     <td style={{ padding: "3px 8px", color: C.ink }}>{fmt(L, 1)}</td>
                     <td style={{ padding: "3px 8px", color: C.inkDim }}>{fmt(L + crest, 1)}</td>
@@ -407,18 +406,18 @@ export default function LineArraySPL() {
 
         <div className="p-sheet" style={card}>
           <div style={secTitle}>Single-tone ceiling vs frequency
-            <span style={sub}> · one frequency at full power, ¹⁄₁₂-octave smoothed</span></div>
+            <span style={sub}> (one frequency at full power, ¹⁄₁₂-octave smoothed)</span></div>
           <Plot series={toneCurves.map((pts, k) => ({ pts, color: posCols[k] }))}
             marks={[{ x: fGrating, label: "c/d", color: C.reference }, { x: fExc, label: "excursion | heat", color: C.series5 }]}
             xLog xMin={100} xMax={16000} yMin={80} yMax={130} xTicks={fTicks} xFmt={fmtHz} xLabel="Hz" yLabel="dB SPL" />
-          <Legend items={rs.map((r, k) => ({ color: posCols[k], label: `${"ABC"[k]} · ${fmt(ys[k], 1)} m` }))} />
+          <Legend items={rs.map((r, k) => ({ color: posCols[k], label: `${"ABC"[k]} at ${fmt(ys[k], 1)} m` }))} />
           <div style={note}>Not a broadband figure: each point puts the whole power rating into one frequency. Read it for where each limit bites. The fall from low to high frequency is the line's λ term, 3 dB/oct; the waveguide gain then lifts the top.</div>
         </div>
 
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(420px, 1fr))", gap: "0 14px" }}>
           <div className="p-sheet" style={card}>
             <div style={secTitle}>Line gain vs distance
-              <span style={sub}> · at {distF} Hz, re one driver at 1 m</span></div>
+              <span style={sub}> at {distF} Hz, re one driver at 1 m</span></div>
             <div style={{ maxWidth: 160 }}><NumInput label="Frequency" value={distF} onChange={setDistF} unit="Hz" min={50} max={16000} /></div>
             <Plot series={[
               { pts: distCurves.s6, color: C.inkMuted, dash: "2 3", width: 1 },
@@ -436,9 +435,9 @@ export default function LineArraySPL() {
           </div>
           <div className="p-sheet" style={card}>
             <div style={secTitle}>Across the width
-              <span style={sub}> · re the average across the width</span></div>
+              <span style={sub}> (re the average across the width)</span></div>
             <div style={{ maxWidth: 160 }}>
-              <Select label="At position" value={widthPos} onChange={setWidthPos} options={[["0", `A · ${fmt(ys[0], 1)} m`], ["1", `B · ${fmt(ys[1], 1)} m`], ["2", `C · ${fmt(ys[2], 1)} m`]]} />
+              <Select label="At position" value={widthPos} onChange={setWidthPos} options={[["0", `A at ${fmt(ys[0], 1)} m`], ["1", `B at ${fmt(ys[1], 1)} m`], ["2", `C at ${fmt(ys[2], 1)} m`]]} />
             </div>
             <Plot series={widthCurves.map((pts, k) => ({ pts, color: SERIES[k + 4] || SERIES[k] }))}
               xMin={-Wroom / 2} xMax={Wroom / 2} yMin={-20} yMax={10} yStep={5}

@@ -398,7 +398,7 @@ const PRESETS=[
   {t:'LR8 ringing', d:'steep slope, long tail', s:{type:'LR',order:8,fc:100,fsel:100,inv:false,dLP:0,dHP:0,signal:'step'}}
 ];
 const pc=$('presets');
-PRESETS.forEach(p=>{ const b=document.createElement('button'); b.type='button'; b.innerHTML='<b></b> · <span></span>'; b.querySelector('b').textContent=p.t; b.querySelector('span').textContent=p.d;
+PRESETS.forEach(p=>{ const b=document.createElement('button'); b.type='button'; b.innerHTML='<b></b>: <span></span>'; b.querySelector('b').textContent=p.t; b.querySelector('span').textContent=p.d;
   b.addEventListener('click',()=>{ Object.assign(S,p.s); rebuild(); syncUI(); schedule(true); }); pc.appendChild(b); });
 
 /* spin */
