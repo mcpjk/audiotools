@@ -447,6 +447,34 @@ export default function LineArraySPL() {
             <div style={note}>Below c/d the level is even across the room. Above it, the row's extra beams (grating lobes) bounce off the side walls and interfere. The piston directivity setting shows how much the cones' own beaming suppresses them.</div>
           </div>
         </div>
+        {/* NOTES: the assumptions the lede points to. Keep in step with KNOWN LIMITS in the header comment. */}
+        <div className="p-notes" style={{ marginTop: 14 }}>
+          <p>
+            <b>Model.</b> Each driver is a point source with the sideways directivity of a baffled rigid piston,
+            pointing along the room. The side walls are mirrors with pressure reflection R = √(1 − α), and their
+            images are summed to many orders. One driver's ceiling at 1 m is the lower of its thermal limit
+            (sensitivity + 10·log10 P) and its excursion limit, which rises 12 dB per octave.
+          </p>
+          <p>
+            <b>Assumptions, and which way each one errs.</b>
+          </p>
+          <ul>
+            <li>The vertical plane is not modelled. The waveguide and the ceiling enter as one number, the waveguide
+              gain, which is an assumption; set it to 0 for the bare-baffle answer.</li>
+            <li>Direct sound only. The floor bounce, the far wall and reverberation are absent, so a real room's
+              steady level is higher, by up to about 3 dB from the floor alone at low frequencies.</li>
+            <li>Sensitivity is flat. Real cones rise on axis as they beam, so above about 2 kHz the true on-axis
+              level is somewhat higher than shown.</li>
+            <li>One wall absorption α for all frequencies and angles. Real walls absorb more at grazing incidence
+              and high frequency, so the far images are overstated for absorptive walls.</li>
+            <li>Excursion is the mass-controlled value, valid above resonance. Keep the band's low edge at or above
+              1.5 × Fs.</li>
+            <li>Power compression is one fixed loss at full power; in reality it depends on the programme and on time.</li>
+            <li>An offset double row is treated as one row at half pitch, which holds below the frequency where the
+              rows' offset reaches a quarter wavelength.</li>
+            <li>Levels are unweighted and cover the drivers' band only, without the low-mid section or subwoofers.</li>
+          </ul>
+        </div>
       </div>
     </div>
   );
